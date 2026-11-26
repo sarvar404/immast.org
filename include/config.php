@@ -11,14 +11,28 @@ error_reporting(0);
 	$osDateInstall_array = array("a" => "p","b" => "g", "c" => "s");
 	extract($osDateInstall_array);
 
-	/* Live */
-	define("DB_USER", "root");
-	define("DB_PASS", "");
-	define("DB_DATABASE", "c0_immast_site");
-	define("DB_HOST", "127.0.0.1");	
-	$siteScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
-	$sitePath = in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), array('localhost', '127.0.0.1')) ? '/immast.org/' : '/';
-	define("SITE_ROOT", $siteScheme . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $sitePath);
+	$siteHost = strtolower(parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), PHP_URL_HOST) ?: 'localhost');
+	$isLocalSite = in_array($siteHost, array('localhost', '127.0.0.1'), true);
+	$isDevSite = $siteHost === 'devimmast.sunpharma.io';
+
+	if ($isDevSite) {
+		define("DB_USER", "devimmast");
+		define("DB_PASS", "Devimmast@123#");
+		define("DB_DATABASE", "devimmast");
+		define("DB_HOST", "127.0.0.1");
+	} else {
+		// Keep the existing local/live database configuration for other hosts.
+		define("DB_USER", "root");
+		define("DB_PASS", "");
+		define("DB_DATABASE", "c0_immast_site");
+		define("DB_HOST", "127.0.0.1");
+	}
+
+	$forwardedProto = strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')[0]));
+	$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $forwardedProto === 'https' || $isDevSite;
+	$siteScheme = $isHttps ? 'https://' : 'http://';
+	$sitePath = $isLocalSite ? '/immast.org/' : '/';
+	define("SITE_ROOT", $siteScheme . $siteHost . $sitePath);
 
 	define("DIR_ROOT", dirname(__DIR__) . DIRECTORY_SEPARATOR);	
 	define("STAR", "&nbsp;<span class='error'>*</span>");

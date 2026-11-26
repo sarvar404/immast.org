@@ -339,7 +339,7 @@ $banner_array = $obBanner->getFields("media_title,banner_image", "media_status='
 
     <!-- courses -->
     <!-- calendar -->
-    <div class="courses-calendar container-fluid">
+    <div class="courses-calendar container-fluid" hidden>
       <div class="container">
         <div class="row">
           <h2>To know more about IMMAST’s unique hands-on training courses, choose a specialty</h2>
