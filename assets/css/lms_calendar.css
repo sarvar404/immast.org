@@ -1,0 +1,168 @@
+
+
+h1{
+    Color: DarkRed;
+}
+
+table{
+    table-layout: fixed;
+    text-align: center;
+    border-spacing: 10px;
+    font-size: 15px;
+    width: 100%;
+}
+
+/*.cal-month th{
+    color: DarkGoldenRod;
+}*/
+
+.cal-month {
+  background: #fff;
+    border-radius: 10px !important;
+      min-height: 212px;
+        overflow: hidden;
+	}
+
+.cal-month td{
+    background: white;
+}
+
+.cal-month td:hover{
+    background: #dbdbdb;
+    color: black;
+    font-weight: 600;
+}
+
+#current{
+    background: DarkRed;
+    color: FloralWhite;
+}
+
+.cal-month .month {
+    padding: 10px 0;
+    width: 100%;
+    background: #375AA8;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+    color: white;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: Open-Sans;
+}   
+.cal-month .footer {
+    padding: 7px 0;
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 0 0 10px 10px;
+}     
+.cal-month .cal-dow {
+    margin: 0;
+    padding: 10px 0;
+    background-color: #fff;
+    color: #333;
+    text-align: center;
+    font-weight: 700;
+}  
+.cal-month .cal-week {
+    padding: 10px 0;
+}    
+.cal-month .cal-day {
+    /*padding: 5px 0;*/
+    background: #fff;
+    margin: 0;
+    /*border-radius: 4px;*/
+    list-style-type: none;
+    text-align: center;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #777;
+}
+
+.cal-month .active  {
+    background: #375AA8 !important;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    display: block;
+}  
+
+.cal-month .active  {
+    background: #375AA8 !important;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    display: block;
+} 
+
+.cal-month .list-number  {
+    background: #F58220;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}
+
+.cal-month .course-number  {
+    background: #FFCD0D;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}
+
+.cal-month .red  {
+    background: #ff0000;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+.cal-month .color1  {
+    background:  #ffe552 ;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+
+.cal-month .color2  {
+    background: #2e8b57;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+
+.cal-month .color3  {
+    background: #52ffff;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+
+.cal-month .color4  {
+    background: #ff7f50  ;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+.cal-month .color5  {
+    background: #29ab87;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+.cal-month .color6  {
+    background: #d0ff14;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+.cal-month .color7  {
+    background: #e0b0ff ;
+    color: white !important;
+    text-decoration: none;
+    display: block;
+}    
+
+
+.cal-month .days {
+    padding: 10px 0;
+    background: #fff;
+    margin: 0;
+    border-radius: 0 0 10px 10px;
+}   

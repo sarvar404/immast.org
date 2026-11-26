@@ -1,0 +1,39 @@
+Options +FollowSymlinks
+RewriteEngine On
+ 
+RewriteRule ^([a-zA-Z0-9_-]+)$ content.php?linkid=$1 [L]
+
+RewriteRule ^speciality-detail/([a-zA-Z0-9_-]+)$ speciality-detail.php?sid=$1 [L]
+RewriteRule ^product-detail/([a-zA-Z0-9_-]+)$ product-detail.php?sid=$1 [L]
+
+#RewriteRule ^about-us$ about-us.php
+
+RewriteRule ^about-us$ about-us.php
+
+RewriteRule ^faqs$ faqs.php
+
+RewriteRule ^career-and-oportunities/([a-zA-Z0-9_-]+)$ career.php?short=$1 [L]
+
+RewriteRule ^news-and-events/([a-zA-Z0-9_-]+)/([0-9]+)$ news-events-listing.php?short=$1&pgNo=$2 [L]
+RewriteRule ^press-release/([a-zA-Z0-9_-]+)/([0-9]+)$  press-releases.php?press_short=$1&pgNo=$2 [L]
+RewriteRule ^articles/([a-zA-Z0-9_-]+)/([0-9]+)$ articles.php?art_short=$1&pgNo=$2 [L]
+RewriteRule ^news-events-archive/([a-zA-Z0-9_-]+)/([0-9]+)$ news-archieve-listing.php?short=$1&pgNo=$2 [L]
+RewriteRule ^patient-testimonials/([a-zA-Z0-9_-]+)/([0-9]+)$  testimonial.php?short=$1&pgNo=$2 [L]
+RewriteRule ^video/([a-zA-Z0-9_-]+)/([0-9]+)$  video-gallery.php?video_short=$1&pgNo=$2 [L]
+RewriteRule ^career/([a-zA-Z0-9_-]+)/([0-9]+)/([0-9]+)$  career_list.php?short=$1&pgNo=$2&jc_id=$3 [L]
+RewriteRule ^doctor-list/([a-zA-Z0-9_-]+)/([0-9]+)$  alpha-doctors.php?txt=$1&pgNo=$2 [L]
+
+RewriteRule ^news-detail/([a-zA-Z0-9_-]+)$ news-event-detail.php?nid=$1 [L]
+RewriteRule ^testimonials/([a-zA-Z0-9_-]+)$ testimonials.php?short=$1 [L]
+RewriteRule ^testimonial-details/([a-zA-Z0-9_-]+)$ testimonial-detail.php?test_id=$1 [L] 
+RewriteRule ^speciality-listing/([a-zA-Z0-9_-]+)/([0-9]+)$ specialities_listing.php?short=$1&pgNo=$2 [L]
+
+RewriteRule ^appointment/([a-zA-Z0-9_-]+)$ appointment.php?short=$1 [L]
+RewriteRule ^make-an-appointment/([a-zA-Z0-9_-]+)$ make-an-appointment.php?short=$1 [L]
+RewriteRule ^doctor-appointment/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$ appointment-to-doctor.php?docname=$1&short=$2 [L]
+RewriteRule ^contact-us/([a-zA-Z0-9_-]+)$ contact-us.php?short=$1 [L]
+RewriteRule ^doctor-listing/([a-zA-Z0-9_-]+)$ doctor-listing.php?short=$1 [L]
+
+RewriteRule ^dr-profile/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$ doctor_detail.php?name=$1&did=$2 [L]
+RewriteRule ^find-a-doc/([a-zA-Z0-9_-]+)$ find-a-doc.php?short=$1 [L]
+

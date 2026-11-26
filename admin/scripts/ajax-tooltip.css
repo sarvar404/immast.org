@@ -1,0 +1,100 @@
+/* CSS only needed for the demo */
+
+body,html{
+	margin:0px;
+	padding:0px;
+	text-align:center;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	line-height: 130%;
+	text-align:center;
+	height:100%;
+	width:100%;
+}
+
+
+#mainContainer{
+	width:630px;
+	border-left:1px solid #B66E8E;	
+	border-right:1px solid #B66E8E;	
+	margin:0 auto;	/* Center align content, equivalent to margin-left:auto;margin-right:auto; */
+	text-align:left;	/* Override inherited text-align:center from the body tag */
+	background-color:#FFF;
+	height:100%;
+	/*overflow:scroll;*/
+}
+
+#menuColumn{
+	width:160px;
+	float:left;
+	padding:5px;
+	font-size:0.9em;
+}
+#mainContent{
+	width:440px;
+	float:left;	
+}
+
+.oddRow{
+	background-color:#FFF;
+}
+.evenRow{
+	background-color:#EEE;
+	
+}
+
+.productTable{
+	border:3px double #000;
+}
+h3{
+	margin-top:0px;
+	
+}
+
+
+/* End css for the demo */
+
+/* CSS needed for the script */
+
+#ajax_tooltipObj{
+	z-index:1000000;
+	text-align:left; 
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:11px;
+	font-weight:normal
+}
+#ajax_tooltipObj div{
+	position:relative;
+	
+}
+
+/* If you don't want the arrow - Just set the width of this div to 1 or something like that and drop the background selectors from the CSS below */
+
+#ajax_tooltipObj .ajax_tooltip_arrow{	/* Left div for the small arrow */
+	background-image:url('../images/arrow.gif');
+	width:20px;
+	position:absolute;
+	left:5px;
+	top:5px;
+	background-repeat:no-repeat;
+	background-position:center left;
+	z-index:1000005;
+	height:60px;
+}
+
+#ajax_tooltipObj .ajax_tooltip_content{
+	border:#0168A3 1px solid ;	/* Border width#317082 */
+	left:5px;	/* Same as border thickness */
+	top:5px;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:10px;
+	font-weight:normal;
+	position:absolute;
+	width:400px;	/* Width of tooltip content */
+	height:200px;	/* Height of tooltip content */
+	background-color:#F0F0F0;	/* Background colorF2F2F2 FBECFB*/
+	padding:2px;	/* Space between border and content */
+	font-size:0.1em;	/* Font size of content */
+	overflow:auto;	/* Hide overflow content */
+	z-index:1000001;
+	color:#ff0000;
+}

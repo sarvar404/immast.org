@@ -1,0 +1,63 @@
+[13-Feb-2017 12:37:51 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/index.php on line 703
+[13-Feb-2017 13:06:35 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/index.php on line 764
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(include/jgh_header.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/content.php on line 2
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(include/jgh_header.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/content.php on line 2
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(): Failed opening 'include/jgh_header.php' for inclusion (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/saiwebte/public_html/jgh-website/content.php on line 2
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  mysqli_query(): Access denied for user 'root'@'localhost' (using password: NO) in /home/saiwebte/public_html/jgh-website/content.php on line 5
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  mysqli_query(): A link to the server could not be established in /home/saiwebte/public_html/jgh-website/content.php on line 5
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  mysqli_num_rows() expects parameter 1 to be resource, boolean given in /home/saiwebte/public_html/jgh-website/content.php on line 6
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/saiwebte/public_html/jgh-website/content.php:2) in /home/saiwebte/public_html/jgh-website/content.php on line 9
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(include/jgh_middile_section.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/content.php on line 60
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(include/jgh_middile_section.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/content.php on line 60
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(): Failed opening 'include/jgh_middile_section.php' for inclusion (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/saiwebte/public_html/jgh-website/content.php on line 60
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(include/jgh_footer.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/content.php on line 66
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(include/jgh_footer.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/content.php on line 66
+[15-Feb-2017 10:54:50 Asia/Calcutta] PHP Warning:  include(): Failed opening 'include/jgh_footer.php' for inclusion (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/saiwebte/public_html/jgh-website/content.php on line 66
+[15-Feb-2017 10:56:41 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 237
+[15-Feb-2017 11:35:34 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/specialities_detail.php on line 165
+[15-Feb-2017 11:36:14 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/specialities_detail.php on line 165
+[15-Feb-2017 11:36:18 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/specialities_detail.php on line 165
+[15-Feb-2017 11:37:35 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/specialities_detail.php on line 164
+[15-Feb-2017 11:37:55 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/specialities_detail.php on line 164
+[15-Feb-2017 11:41:05 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 434
+[15-Feb-2017 11:42:18 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 508
+[20-Feb-2017 16:41:00 Asia/Calcutta] PHP Parse error:  syntax error, unexpected 'for' (T_FOR) in /home/saiwebte/public_html/jgh-website/searchresult.php on line 43
+[20-Feb-2017 16:41:37 Asia/Calcutta] PHP Parse error:  syntax error, unexpected 'for' (T_FOR) in /home/saiwebte/public_html/jgh-website/searchresult.php on line 43
+[20-Feb-2017 16:44:07 Asia/Calcutta] PHP Fatal error:  Cannot use [] for reading in /home/saiwebte/public_html/jgh-website/searchresult.php on line 46
+[20-Feb-2017 18:41:41 Asia/Calcutta] PHP Warning:  Unterminated comment starting line 56 in /home/saiwebte/public_html/jgh-website/searchresult.php on line 56
+[20-Feb-2017 18:41:41 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/jgh-website/searchresult.php on line 64
+[22-Feb-2017 12:47:29 Asia/Calcutta] PHP Warning:  include(include/header.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/alpha-doctors.php on line 1
+[22-Feb-2017 12:47:29 Asia/Calcutta] PHP Warning:  include(include/header.php): failed to open stream: No such file or directory in /home/saiwebte/public_html/jgh-website/alpha-doctors.php on line 1
+[22-Feb-2017 12:47:29 Asia/Calcutta] PHP Warning:  include(): Failed opening 'include/header.php' for inclusion (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/saiwebte/public_html/jgh-website/alpha-doctors.php on line 1
+[22-Feb-2017 12:47:29 Asia/Calcutta] PHP Fatal error:  Class 'tblOp' not found in /home/saiwebte/public_html/jgh-website/alpha-doctors.php on line 2
+[31-Mar-2017 16:38:38 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:38:41 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:38:44 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:38:46 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:38:50 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:39:04 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:39:13 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[31-Mar-2017 16:39:33 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting ',' or ';' in /home/saiwebte/public_html/jgh-website/include/jgh_header.php on line 1197
+[13-Jun-2017 12:17:40 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/client-demo/index.php on line 597
+[13-Jun-2017 13:46:50 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/client-demo/index.php on line 374
+[13-Jun-2017 14:48:08 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file, expecting variable (T_VARIABLE) or ${ (T_DOLLAR_OPEN_CURLY_BRACES) or {$ (T_CURLY_OPEN) in /home/saiwebte/public_html/client-demo/index.php on line 379
+[13-Jun-2017 14:58:57 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/client-demo/index.php on line 381
+[14-Jun-2017 15:08:44 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '?' in /home/saiwebte/public_html/client-demo/appointment1.php on line 82
+[14-Jun-2017 15:10:09 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '?' in /home/saiwebte/public_html/client-demo/appointment1.php on line 82
+[14-Jun-2017 15:11:18 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '$title' (T_VARIABLE) in /home/saiwebte/public_html/client-demo/appointment1.php on line 82
+[14-Jun-2017 15:12:27 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '?' in /home/saiwebte/public_html/client-demo/appointment1.php on line 148
+[14-Jun-2017 20:29:14 Asia/Calcutta] PHP Parse error:  syntax error, unexpected end of file in /home/saiwebte/public_html/client-demo/testimonial.php on line 146
+[26-Nov-2021 12:44:57 UTC] PHP Parse error:  syntax error, unexpected ',', expecting ']' in /home2/preferable/public_html/snh/doctor_detail.php on line 86
+[26-Nov-2021 12:44:58 UTC] PHP Parse error:  syntax error, unexpected ',', expecting ']' in /home2/preferable/public_html/snh/doctor_detail.php on line 86
+[26-Nov-2021 12:56:51 UTC] PHP Parse error:  syntax error, unexpected ',', expecting ']' in /home2/preferable/public_html/snh/doctor_detail.php on line 86
+[26-Nov-2021 12:56:53 UTC] PHP Parse error:  syntax error, unexpected ',', expecting ']' in /home2/preferable/public_html/snh/doctor_detail.php on line 86
+[26-Nov-2021 12:56:54 UTC] PHP Parse error:  syntax error, unexpected ',', expecting ']' in /home2/preferable/public_html/snh/doctor_detail.php on line 86
+[30-Dec-2021 17:41:32 UTC] PHP Parse error:  syntax error, unexpected end of file in /home2/preferable/public_html/snh/careermail.php on line 111
+[30-Dec-2021 17:43:23 UTC] PHP Warning:  unlink(im1.jpg): No such file or directory in /home2/preferable/public_html/snh/careermail.php on line 101
+[30-Dec-2021 17:45:14 UTC] PHP Warning:  unlink(im1.jpg): No such file or directory in /home2/preferable/public_html/snh/careermail.php on line 101
+[30-Dec-2021 17:47:06 UTC] PHP Warning:  unlink(im2.jpeg): No such file or directory in /home2/preferable/public_html/snh/careermail.php on line 101
+[22-Aug-2022 15:00:22 UTC] PHP Parse error:  syntax error, unexpected end of file in /home2/preferable/public_html/immast/index.php on line 461
+[22-Aug-2022 15:11:15 UTC] PHP Warning:  unlink(homepage-old.jpg): No such file or directory in /home2/preferable/public_html/immast/careermail.php on line 101
+[08-Oct-2022 16:39:41 UTC] PHP Parse error:  syntax error, unexpected '=', expecting ']' in /home2/preferable/public_html/immast/content.php on line 69
+[08-Oct-2022 16:39:56 UTC] PHP Parse error:  syntax error, unexpected '=', expecting ']' in /home2/preferable/public_html/immast/content.php on line 69
+[08-Oct-2022 16:39:57 UTC] PHP Parse error:  syntax error, unexpected '=', expecting ']' in /home2/preferable/public_html/immast/content.php on line 69

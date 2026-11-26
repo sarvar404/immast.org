@@ -1,0 +1,245 @@
+﻿<krpano version="1.16" title="Virtual Tour" onstart="startup();action(intro)">
+
+	<include url="skin/vtourskin.xml" />
+
+	<!-- set skin settings: bingmaps? gyro? thumbnail controlling? tooltips? -->
+	<skin_settings bingmaps="false"
+	               bingmaps_key=""
+	               bingmaps_zoombuttons="false"
+	               gyro="true"
+	               thumbs_width="120" thumbs_height="80" thumbs_padding="10" thumbs_crop="0|40|240|160"
+	               thumbs_opened="true"
+	               thumbs_text="false"
+	               thumbs_dragging="true"
+	               thumbs_onhoverscrolling="false"
+	               thumbs_scrollbuttons="false"
+	               thumbs_scrollindicator="false"
+	               tooltips_thumbs="false"
+	               tooltips_hotspots="false"
+	               tooltips_mapspots="false"
+	               controlbar_offset="20"
+	               />
+
+	<!-- set optional skin logo url -->
+	<layer name="skin_logo" url="" scale="0.25" opened_onclick="openurl('...',_blank);" />
+    
+    
+<autorotate enabled="true" waittime="1.0" accel="2.0" speed="6.0" horizon="0.0" tofov="off"/>
+	<action name="startup">
+		if(startscene === null, copy(startscene,scene[0].name));
+		loadscene(get(startscene), null, MERGE);
+	</action>
+
+    
+                <action name="add_all_the_time_tooltip">
+          if(device.mobile == true,
+          
+    txtadd(tooltipname, 'tooltip_', get(name));
+    addplugin(get(tooltipname)); txtadd(plugin[get(tooltipname)].parent, 'hotspot[',get(name),']');
+    set(plugin[get(tooltipname)].url,'%SWFPATH%/plugins/textfield.swf');
+    set(plugin[get(tooltipname)].align,top); set(plugin[get(tooltipname)].edge,bottom);
+    set(plugin[get(tooltipname)].x,50); set(plugin[get(tooltipname)].y,0);
+    set(plugin[get(tooltipname)].autowidth,true); set(plugin[get(tooltipname)].autoheight,true);
+    set(plugin[get(tooltipname)].backGROUND,false); set(plugin[get(tooltipname)].border,false);
+    set(plugin[get(tooltipname)].css,'text-align:center; color:#42448c; font-family:Sans-serif;  font-size:40px;text-shadow: 2px 2px 4px #000000;border-radius: 25px; padding: 10px;text-shadow:1px 1px 10px #fff, 1px 1px 10px #ccc;');
+    
+    copy(plugin[get(tooltipname)].html,hotspot[get(name)].tooltip);
+    set(plugin[get(tooltipname)].enabled,false);
+          
+          );
+          
+         if(device.mobile == false,
+          
+    txtadd(tooltipname, 'tooltip_', get(name));
+    addplugin(get(tooltipname)); txtadd(plugin[get(tooltipname)].parent, 'hotspot[',get(name),']');
+    set(plugin[get(tooltipname)].url,'%SWFPATH%/plugins/textfield.swf');
+    set(plugin[get(tooltipname)].align,top); set(plugin[get(tooltipname)].edge,bottom);
+    set(plugin[get(tooltipname)].x,0); set(plugin[get(tooltipname)].y,0);
+    set(plugin[get(tooltipname)].autowidth,true); set(plugin[get(tooltipname)].autoheight,true);
+    set(plugin[get(tooltipname)].backGROUND,false); set(plugin[get(tooltipname)].border,false);
+    set(plugin[get(tooltipname)].css,'text-align:center; color:#42448c; font-family:Sans-serif; font-size:40px;text-shadow: 2px 2px 4px #000000;border-radius: 25px; padding: 10px;text-shadow:1px 1px 10px #fff, 1px 1px 10px #ccc;');
+   
+    copy(plugin[get(tooltipname)].html,hotspot[get(name)].tooltip);
+    set(plugin[get(tooltipname)].enabled,false);
+          
+          );
+          
+    
+  </action>
+    
+	
+	
+	 <action name="tool_event">
+          if(device.mobile == true,
+          
+    txtadd(tooltipname, 'tooltip_', get(name));
+    addplugin(get(tooltipname)); txtadd(plugin[get(tooltipname)].parent, 'hotspot[',get(name),']');
+    set(plugin[get(tooltipname)].url,'%SWFPATH%/plugins/textfield.swf');
+    set(plugin[get(tooltipname)].align,top); set(plugin[get(tooltipname)].edge,bottom);
+    set(plugin[get(tooltipname)].x,0); set(plugin[get(tooltipname)].y,0);
+    set(plugin[get(tooltipname)].autowidth,true); set(plugin[get(tooltipname)].autoheight,true);
+    set(plugin[get(tooltipname)].backGROUND,false); set(plugin[get(tooltipname)].border,false);
+    set(plugin[get(tooltipname)].css,'text-align:center; color:#000000; font-family:Arial; font-size:40px;text-shadow: 2px 2px 4px #000000;background-color:#ffffff;border-radius: 25px; padding: 10px;');
+   
+    copy(plugin[get(tooltipname)].html,hotspot[get(name)].tooltip);
+    set(plugin[get(tooltipname)].enabled,false);
+          
+          );
+          
+         if(device.mobile == false,
+          
+    txtadd(tooltipname, 'tooltip_', get(name));
+    addplugin(get(tooltipname)); txtadd(plugin[get(tooltipname)].parent, 'hotspot[',get(name),']');
+    set(plugin[get(tooltipname)].url,'%SWFPATH%/plugins/textfield.swf');
+    set(plugin[get(tooltipname)].align,top); set(plugin[get(tooltipname)].edge,bottom);
+    set(plugin[get(tooltipname)].x,0); set(plugin[get(tooltipname)].y,0);
+    set(plugin[get(tooltipname)].autowidth,true); set(plugin[get(tooltipname)].autoheight,true);
+    set(plugin[get(tooltipname)].backGROUND,false); set(plugin[get(tooltipname)].border,false);
+    set(plugin[get(tooltipname)].css,'text-align:center; color:#000000; font-family:Arial; font-size:40px;text-shadow: 2px 2px 4px #000000;background-color:#ffffff;border-radius: 25px; padding: 10px;');
+   
+    copy(plugin[get(tooltipname)].html,hotspot[get(name)].tooltip);
+    set(plugin[get(tooltipname)].enabled,false);
+          
+          );
+    
+  </action>
+    
+
+    
+
+
+
+<action name="showname">
+txtadd(plugin[titletext].html,[p],get(scene[get(xml.scene)].title),[p]);
+</action>
+    
+    <scene name="Reception Hall" title="Reception Hall" onstart=""  thumburl="panos/7.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-25.566" vlookat="4.565" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/7.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/7.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="-59.372" atv="-0.944" linkedscene="Labs and Auditorium" tooltip="Labs and Auditorium"/>
+<hotspot name="spot2" style="skin_hotspotstyle" ath="39.057" atv="8.694" linkedscene="lecture hall" tooltip="Lecture Hall"/>
+		
+		
+
+	</scene>
+    
+   
+	<scene name="Labs and Auditorium" title="Labs and Auditorium" onstart=""  thumburl="panos/4.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-321.906" vlookat="5.353" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/4.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/4.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="-114.863" atv="4.622" linkedscene="Reception Hall" tooltip="Reception Hall" />
+		<hotspot name="spot2" style="skin_hotspotstyle" ath="-1.819" atv="10.758" linkedscene="Auditorium" tooltip="Auditorium" />
+		<hotspot name="spot3" style="skin_hotspotstyle" ath="24.454" atv="13.232" linkedscene="Simulation Lab" tooltip="Simulation Lab" />
+		<hotspot name="spot4" style="skin_hotspotstyle" ath="153.423" atv="17.626" linkedscene="Tissue Labs" tooltip="Tissue Labs" />
+		<hotspot name="spot5" style="skin_hotspotstyle" ath="173.315" atv="8.313" linkedscene="Lecture Hall" tooltip="Lecture Hall" />
+		<hotspot name="spot6" style="skin_hotspotstyle" ath="-13.212" atv="1.569" linkedscene="scene_51" tooltip="Cafe And Lounge" />
+		
+
+	</scene>
+	<scene name="scene_51" title="Cafe And Lounge" onstart=""  thumburl="panos/3.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-35.236" vlookat="-2.110" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/3.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/3.tiles/pano_%s.jpg" />
+		</image>
+		
+		<hotspot name="spot2" style="skin_hotspotstyle" ath="-92.773" atv="3.530" linkedscene="spacious cafeteria" tooltip="Spacious Cafeteria" />
+		<hotspot name="spot3" style="skin_hotspotstyle" ath="126.133" atv="13.052" linkedscene="labs and auditorium" tooltip="Labs and Auditorium" />
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="114.851" atv="3.575" linkedscene="Auditorium" tooltip="Auditorium" />
+		
+	</scene>
+
+    <scene name="Spacious Cafeteria" title="Spacious Cafeteria" onstart=""  thumburl="panos/2.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-21.859" vlookat="5.773" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/2.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/2.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="-127.125" atv="4.366" linkedscene="scene_51" tooltip="Cafe And Lounge" />
+		
+
+	</scene>
+
+
+
+	<scene name="Simulation Lab" title="Simulation Lab" onstart=""  thumburl="panos/5.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-5.741" vlookat="3.607" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/5.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/5.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="178.904" atv="4.872" linkedscene="Labs and Auditorium" tooltip="Labs and Auditorium" />
+		
+
+	</scene>
+
+	<scene name="Tissue Labs" title="Tissue Laboratories" onstart=""  thumburl="panos/6.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-341.235" vlookat="1.004" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/6.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/6.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="-75.116" atv="7.679" linkedscene="Labs and Auditorium" tooltip="Labs and Auditorium" />
+		
+
+	</scene>
+
+
+
+	
+
+	<scene name="Lecture Hall" title="Lecture Hall" onstart=""  thumburl="panos/8.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-54.988" vlookat="7.666" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/8.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/8.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="85.773" atv="6.636" linkedscene="Reception Hall" tooltip="Reception Hall" />
+		
+
+	</scene>
+<scene name="Auditorium" title="Auditorium" onstart=""  thumburl="panos/1.tiles/thumb.jpg" lat="" lng="" heading="">
+
+		<view hlookat="-125.076" vlookat="2.459" fovtype="MFOV" fov="120.000" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" /><view limitview="range" vlookatmin="-90" vlookatmax="+60" />
+
+		<preview url="panos/1.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/1.tiles/pano_%s.jpg" />
+		</image>
+		<hotspot name="spot1" style="skin_hotspotstyle" ath="-38.040" atv="2.372" linkedscene="Labs and auditorium" tooltip="Labs and Auditorium" />
+    
+   
+	</scene> 
+       
+
+	
+</krpano>
+

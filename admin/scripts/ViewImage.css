@@ -1,0 +1,36 @@
+/* CSS Document */
+
+ 
+BODY {
+	PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px;  
+}
+#loader_container {
+	WIDTH: 100%; POSITION: absolute; TOP: 40%; TEXT-ALIGN: center; 
+}
+#loader {
+	BORDER-RIGHT: #6a6a6a 1px solid; PADDING-RIGHT: 0px; BORDER-TOP: #6a6a6a 1px solid; DISPLAY: block; PADDING-LEFT: 0px; 
+	FONT-SIZE: 10px; Z-INDEX: 285; PADDING-BOTTOM: 10px; MARGIN: 0px auto; BORDER-LEFT: #6a6a6a 1px solid; WIDTH: 135px; 
+	COLOR: #000000; PADDING-TOP: 10px; BORDER-BOTTOM: #6a6a6a 1px solid; FONT-FAMILY: Tahoma, Helvetica, sans; 
+	BACKGROUND-COLOR: #ffffff; TEXT-ALIGN: left
+}
+#progress {
+	FONT-SIZE: 1px; LEFT: 10px; WIDTH: 1px; POSITION: relative; TOP: 1px; HEIGHT: 5px; BACKGROUND-COLOR: #9d9d94
+} 
+#loader_bg {
+	FONT-SIZE: 1px; LEFT: 8px; WIDTH: 113px; POSITION: absolute; TOP: 8px; HEIGHT: 7px; BACKGROUND-COLOR: #ebebe4
+}
+.title_h2 {
+	PADDING:2px; font-size:11px; text-transform:uppercase; line-height:18px; color:#555555; font-family:Tahoma, "Courier New", Georgia, "Microsoft Sans Serif";
+}
+.border_preview {
+	BORDER : #B6B6B6 1px solid; POSITION: absolute; background-color:#F8F8F8;  
+}
+.preview_temp_load {
+	PADDING-RIGHT: 1px; PADDING-LEFT: 1px; PADDING-BOTTOM:1px; VERTICAL-ALIGN: middle; PADDING-TOP: 1px; TEXT-ALIGN: center;
+	vertical-align:middle; 
+	background-color:#F8F8F8;   
+}
+.preview_temp_load IMG {
+	VERTICAL-ALIGN: middle; TEXT-ALIGN: center; border:0px solid #B6B6B6;  
+}
+ 

@@ -1,0 +1,105 @@
+[24-Sep-2014 12:43:11 America/New_York] PHP Parse error:  syntax error, unexpected '$arrGetAll' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/php/list_rafer_pat.php on line 35
+[26-Sep-2014 02:31:59 America/New_York] PHP Parse error:  syntax error, unexpected '$uid' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/include/header.php on line 5
+[26-Sep-2014 23:24:03 America/New_York] PHP Parse error:  syntax error, unexpected '$uid' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/include/header.php on line 5
+[27-Sep-2014 06:20:31 America/New_York] PHP Parse error:  syntax error, unexpected '$uid' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/include/header.php on line 5
+[29-Sep-2014 03:47:18 America/New_York] PHP Parse error:  syntax error, unexpected '$uid' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/include/header.php on line 5
+[29-Sep-2014 04:01:55 America/New_York] PHP Parse error:  syntax error, unexpected '$uid' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/include/header.php on line 5
+[29-Sep-2014 04:03:44 America/New_York] PHP Parse error:  syntax error, unexpected '$uid' (T_VARIABLE) in /home/saiwebco/public_html/shardalive/admin/include/header.php on line 7
+[13-Jun-2017 11:53:57 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '=>' (T_DOUBLE_ARROW) in /home/saiwebte/public_html/client-demo/admin/php/add_logo.php on line 49
+[13-Jun-2017 14:21:09 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '}' in /home/saiwebte/public_html/client-demo/admin/php/list_media-gallery.php on line 26
+[13-Jun-2017 14:21:49 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '}' in /home/saiwebte/public_html/client-demo/admin/php/list_media-gallery.php on line 1
+[13-Jun-2017 14:21:57 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '}' in /home/saiwebte/public_html/client-demo/admin/php/list_media-gallery.php on line 1
+[14-Jun-2017 13:02:53 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '}' in /home/saiwebte/public_html/client-demo/admin/php/add_social.php on line 46
+[14-Jun-2017 13:16:31 Asia/Calcutta] PHP Parse error:  syntax error, unexpected '}' in /home/saiwebte/public_html/client-demo/admin/php/add_social.php on line 50
+[02-Apr-2021 09:35:08 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/saiwebte/public_html/client-demo/admin/php/list_Resumes.php on line 1
+[02-Apr-2021 09:37:11 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/saiwebte/public_html/client-demo/admin/php/list_appointments.php on line 1
+[02-Apr-2021 09:37:17 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/saiwebte/public_html/client-demo/admin/php/view_appointments.php on line 1
+[08-Sep-2021 12:44:00 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/ewa/public_html/client-demo/admin/php/list_Resumes.php on line 1
+[08-Sep-2021 12:44:18 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/ewa/public_html/client-demo/admin/php/list_Resumes.php on line 1
+[08-Sep-2021 12:44:20 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/ewa/public_html/client-demo/admin/php/list_Resumes.php on line 1
+[08-Sep-2021 12:44:25 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/ewa/public_html/client-demo/admin/php/list_Resumes.php on line 1
+[08-Sep-2021 12:44:26 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/ewa/public_html/client-demo/admin/php/list_Resumes.php on line 1
+[19-Nov-2021 06:48:37 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[19-Nov-2021 07:20:00 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[19-Nov-2021 07:20:07 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/view_appointments.php on line 1
+[22-Nov-2021 12:16:52 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[29-Nov-2021 07:28:42 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[01-Dec-2021 05:15:58 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:57:30 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:57:39 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:57:41 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:57:44 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:57:50 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:58:01 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 13:58:14 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/view_appointments.php on line 1
+[14-Dec-2021 13:58:20 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:34 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:38 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:41 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:44 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:47 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:49 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:51 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:55 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:03:58 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[14-Dec-2021 14:04:21 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[15-Dec-2021 05:15:17 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[15-Dec-2021 05:17:32 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[15-Dec-2021 06:40:13 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[15-Dec-2021 06:40:19 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/view_appointments.php on line 1
+[15-Dec-2021 07:06:41 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[15-Dec-2021 08:14:27 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[15-Dec-2021 08:14:32 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[17-Dec-2021 12:16:50 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[29-Dec-2021 08:43:47 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[29-Dec-2021 08:43:53 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[29-Dec-2021 08:44:01 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/view_appointments.php on line 1
+[06-Jan-2022 03:50:40 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[06-Jan-2022 03:50:49 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[06-Jan-2022 05:37:12 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[13-Jan-2022 11:28:42 UTC] PHP Deprecated:  preg_replace(): The /e modifier is deprecated, use preg_replace_callback instead in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 1
+[27-Jan-2022 15:06:50 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[27-Jan-2022 15:06:53 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[27-Jan-2022 15:06:54 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[29-Jan-2022 05:49:10 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[29-Jan-2022 05:49:26 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[29-Jan-2022 05:49:32 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[29-Jan-2022 05:50:16 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[29-Jan-2022 06:06:47 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[29-Jan-2022 06:16:30 UTC] PHP Parse error:  syntax error, unexpected '?>' in /home2/preferable/public_html/snh/admin/php/add_social.php on line 196
+[30-Jan-2022 13:18:32 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[30-Jan-2022 13:18:37 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[30-Jan-2022 13:18:48 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[31-Jan-2022 06:08:29 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[31-Jan-2022 06:08:38 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[31-Jan-2022 06:08:41 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[31-Jan-2022 08:15:23 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[31-Jan-2022 08:17:08 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[31-Jan-2022 08:18:57 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[31-Jan-2022 08:21:24 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[31-Jan-2022 08:21:33 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[01-Feb-2022 09:08:49 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[01-Feb-2022 09:25:38 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 09:11:22 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[03-Feb-2022 09:12:53 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[03-Feb-2022 09:12:59 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[03-Feb-2022 09:13:02 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 12:11:14 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 12:42:12 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 16:03:36 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 18:30:09 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 18:31:47 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[03-Feb-2022 18:32:11 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[03-Feb-2022 18:32:28 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[04-Feb-2022 02:44:14 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[04-Feb-2022 02:44:20 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[04-Feb-2022 02:51:11 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[04-Feb-2022 02:55:26 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 242
+[04-Feb-2022 02:55:28 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 242
+[04-Feb-2022 04:33:46 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 241
+[04-Feb-2022 04:40:04 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 242
+[04-Feb-2022 04:41:10 UTC] PHP Parse error:  syntax error, unexpected '$category' (T_VARIABLE) in /home2/preferable/public_html/snh/admin/php/list_videogallery.php on line 243
+[04-Feb-2022 04:46:36 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[04-Feb-2022 04:49:20 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[04-Feb-2022 04:49:22 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in /home2/preferable/public_html/snh/admin/php/list_appointments.php on line 150
+[20-Aug-2022 09:39:19 UTC] PHP Parse error:  syntax error, unexpected end of file in /home2/preferable/public_html/immast/admin/php/list_listJobs.php on line 328

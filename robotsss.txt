@@ -1,0 +1,5 @@
+# Disallow everything for all bots for security reasons
+
+User-agent: *
+Disallow: /
+
