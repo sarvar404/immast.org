@@ -1462,7 +1462,7 @@ h4 {
 }
 
 .vision-ctn .vision-bg {
-  background: url(https://immast.org/userfiles/vision-bg.jpg) no-repeat top center;
+  background: url(../../userfiles/vision-bg.jpg) no-repeat top center;
   background-size: cover;
   display: inline-block;
   width: 600px;
@@ -1473,7 +1473,7 @@ h4 {
 }
 
 .vision-ctn .vision-bg:nth-child(6) {
-  background: url(https://immast.org/userfiles/vision-bg-2.jpg) no-repeat top center;
+  background: url(../../userfiles/vision-bg-2.jpg) no-repeat top center;
   background-size: cover;
 }
 

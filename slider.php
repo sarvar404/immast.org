@@ -147,7 +147,7 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
         .imgs {
             height: 100% !important;
             width: 100% !important;
-            background-image: url(https://immast.org/images/drsucitra.jpg);
+            background-image: url("<?= SITE_ROOT ?>images/drsucitra.jpg");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -432,7 +432,7 @@ echo 'PHP version: ' . phpversion();
                 <div class="row right-row  ">
                     <div class="col-lg-7 col-md-6 col-sm-12 box-2-1">
                         <div class="imgs">
-                            <!-- <img src="https://immast.org/images/drsucitra.jpg" alt="img"> -->
+                            <!-- <img src="<?= SITE_ROOT ?>images/drsucitra.jpg" alt="img"> -->
                         </div>
 
                     </div>
@@ -451,7 +451,7 @@ echo 'PHP version: ' . phpversion();
             <div class="col-lg-6 px-1 ">
                 <div class="row mx-1 my-1 row1">
                     <div class="col-lg-3 col-md-6 col-sm-12 my-1 ">
-                        <div class="img-2 "> <img class="img-fluid" src="https://immast.org/images/Shikha.png" alt="img"> </div>
+                        <div class="img-2 "> <img class="img-fluid" src="<?= SITE_ROOT ?>images/Shikha.png" alt="img"> </div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12 box-3 box-3-1 position-relative my-1 ml-3">
                         <h3>Shikha Rajagopal Rudraraju</h3>
@@ -461,7 +461,7 @@ echo 'PHP version: ' . phpversion();
                         <button class="btn p-1 btn-warning position-absolute bottom-0 end-0 m-3">Read More</button>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12 my-1">
-                        <div class="img-2   "> <img class="img-fluid" src="https://immast.org/images/Dr-Nikhil.png" alt="img"></div>
+                        <div class="img-2   "> <img class="img-fluid" src="<?= SITE_ROOT ?>images/Dr-Nikhil.png" alt="img"></div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12 box-3 box-3-2 position-relative my-1 ml-3">
                         <h3>Dr. Nikhil Patel</h3>
@@ -482,7 +482,7 @@ echo 'PHP version: ' . phpversion();
                         <button class="btn p-1 position-absolute bottom-0 end-0 m-3">Read More</button>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12 my-1">
-                        <div class="img-2 "> <img class="img-fluid" src="https://immast.org/images/nikunj.png" alt="img"></div>
+                        <div class="img-2 "> <img class="img-fluid" src="<?= SITE_ROOT ?>images/nikunj.png" alt="img"></div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12 box-3 box-3-4 position-relative my-1">
                         <h3>Dr Vidyunmala Agarwal</h3>
@@ -492,7 +492,7 @@ echo 'PHP version: ' . phpversion();
                         <button class="btn p-1  position-absolute bottom-0 end-0 m-3">Read More</button>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-12 my-1">
-                        <div class="img-2 "> <img class="img-fluid" src="https://immast.org/images/Dr-vidyunmala.png" alt="img"></div>
+                        <div class="img-2 "> <img class="img-fluid" src="<?= SITE_ROOT ?>images/Dr-vidyunmala.png" alt="img"></div>
                     </div>
                 </div>
             </div>

@@ -265,7 +265,7 @@ $banner_array = $obBanner->getFields("media_title,banner_image", "media_status='
         </div>
 
         <div class="col-sm-2 col-xs-2 col-md-2 col-lg-2 my-2 stats">
-          <img class="img-fluid" src="https://immast.org/assets/images/acc2.jpg" alt="IMMAST">
+          <img class="img-fluid" src="<?= SITE_ROOT ?>assets/images/acc2.jpg" alt="IMMAST">
         </div>
 
         <!-- <div class="col-sm-2 col-xs-2 col-md-2 col-lg-2 my-2 stats">
