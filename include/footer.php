@@ -42,7 +42,7 @@
           class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required view-all-btn" aria-required="true" aria-invalid="false">
           
           <option>Choose Your Speciality</option>
-          <option value="11">Laparoscopic Gynaecology</option><option value="35">Urology &amp; Endourology</option><option value="36">Basic Surgical Courses</option><option value="38">Laprocscopic Colorectal Surgery</option><option value="39">Flexible GI Endoscopy</option><option value="40">Diabetology</option><option value="42">Bariatric &amp; Metabolic Surgery</option><option value="41">General Practitioners</option><option value="44">Hepato-Pancreato-Biliary Surgery</option><option value="46">Paediatric Surgery</option><option value="30">Dermatology</option><option value="47">OR Nursing Team</option><option value="48">Laparoscopic Surgery for Hernia</option><option value="50"> Proctology</option><option value="51">Ophthalmology</option><option value="52">Dental Science</option><option value="53">Essential Surgical Skills</option><option value="23">HERNIA</option><option value="37">Flexible Endoscopy Courses</option><option value="14">Ear, Nose and Throat</option><option value="9">Orthopaedics</option><option value="31">Laparoscopic General Surgery</option><option value="10">Neurosurgery</option><option value="32">Cardiology</option><option value="33">Bronchoscopy</option><option value="34">General Medicine</option>
+          <option value="11">Laparoscopic Gynaecology</option><option value="35">Urology &amp; Endourology</option><option value="36">Basic Surgical Courses</option><option value="38">Laparoscopic Colorectal Surgery</option><option value="39">Flexible GI Endoscopy</option><option value="40">Diabetology</option><option value="42">Bariatric &amp; Metabolic Surgery</option><option value="41">General Practitioners</option><option value="44">Hepato-Pancreato-Biliary Surgery</option><option value="46">Paediatric Surgery</option><option value="30">Dermatology</option><option value="47">OR Nursing Team</option><option value="48">Laparoscopic Surgery for Hernia</option><option value="50"> Proctology</option><option value="51">Ophthalmology</option><option value="52">Dental Science</option><option value="53">Essential Surgical Skills</option><option value="23">HERNIA</option><option value="37">Flexible Endoscopy Courses</option><option value="14">Ear, Nose and Throat</option><option value="9">Orthopaedics</option><option value="31">Laparoscopic General Surgery</option><option value="10">Neurosurgery</option><option value="32">Cardiology</option><option value="33">Bronchoscopy</option><option value="34">General Medicine</option>
           
         </select> 
       </span></div>
@@ -139,7 +139,7 @@
   <!-- Copyright -->
   <div class="copyright">
     <div class="container">
-    <div class="year">All Rights Reserved <?= date('Y') ?>. All content on this website belongs to IMMAST (Institute of Medical <br> and Minimal  Access Surgery Training), a unit of RAMMI Enterprises Private Limited,</div>
+    <div class="year">All Rights Reserved <?= date('Y') ?>. All content on this website belongs to IMMAST (Institute of Medical <br> and Minimal  Access Surgery Training), a unit of RAMMI Enterprises Private Limited.</div>
 
     <div class="company">
       Powered by <a class="text-reset fw-bold" href="https://www.prfbl.com/"><img src="<?= SITE_ROOT ?>assets/images/prfbl.png" alt="" width="20"></a>

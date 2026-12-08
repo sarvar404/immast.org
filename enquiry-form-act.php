@@ -36,7 +36,7 @@ $fields = array(
 );
 $allowedSpecialties = array(
 	'Laparoscopic Gynaecology', 'Urology & Endourology', 'Basic Surgical Courses',
-	'Laprocscopic Colorectal Surgery', 'Flexible GI Endoscopy', 'Diabetology',
+	'Laparoscopic Colorectal Surgery', 'Flexible GI Endoscopy', 'Diabetology',
 	'Bariatric & Metabolic Surgery', 'General Practitioners', 'Hepato-Pancreato-Biliary Surgery',
 	'Paediatric Surgery', 'Dermatology', 'OR Nursing Team', 'Laparoscopic Surgery for Hernia',
 	'Proctology', 'Ophthalmology', 'Dental Science', 'Essential Surgical Skills', 'HERNIA',

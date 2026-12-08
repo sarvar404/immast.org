@@ -170,7 +170,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                         </ul>
                       </li>
                       
-                      <li><a href="javascript:void(0);">Frequently Ask Questions &raquo;</a>
+                      <li><a href="javascript:void(0);">Frequently Asked Questions &raquo;</a>
                         <ul class="sub-menu">
                           <!--This works fine-->
                           <li><a href="<?= SITE_ROOT?>faqs.php" title="">FAQs</a></li>

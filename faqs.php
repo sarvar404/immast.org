@@ -72,11 +72,16 @@ $faqArray = $objFaq->getFields("*","status='1'","priority",'');
 						$faqCollapseId = 'faqCollapse' . (int) $val['faq_id'];
 						$faqHeadingId = 'faqHeading' . (int) $val['faq_id'];
 						$isFirstFaq = ($i === 1);
+						$faqQuestion = trim($val['faq_question']);
+						$faqQuestion = preg_replace('/\?\.\s*$/u', '?', $faqQuestion);
+						if ($faqQuestion !== '' && !preg_match('/[?.!]$/u', $faqQuestion)) {
+							$faqQuestion .= '.';
+						}
 					?>
             <div class="accordion-item">
               <h2 class="accordion-header" id="<?= $faqHeadingId ?>">
                 <button class="accordion-button<?= $isFirstFaq ? '' : ' collapsed' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#<?= $faqCollapseId ?>" aria-expanded="<?= $isFirstFaq ? 'true' : 'false' ?>" aria-controls="<?= $faqCollapseId ?>">
-                  <?= $i ?>. <?=$val['faq_question']?>.
+                  <?= $i ?>. <?=$faqQuestion?>
                 </button>
               </h2>
               <div id="<?= $faqCollapseId ?>" class="accordion-collapse collapse<?= $isFirstFaq ? ' show' : '' ?>" aria-labelledby="<?= $faqHeadingId ?>" data-bs-parent="#accordionExample">

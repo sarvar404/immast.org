@@ -43,3 +43,9 @@ RewriteRule ^doctor-listing/([a-zA-Z0-9_-]+)$ doctor-listing.php?short=$1 [L]
 RewriteRule ^dr-profile/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$ doctor_detail.php?name=$1&did=$2 [L]
 RewriteRule ^find-a-doc/([a-zA-Z0-9_-]+)$ find-a-doc.php?short=$1 [L]
 
+# Send every unresolved URL to the site's local IMMAST 404 page. This works
+# both at the domain root and in the /immast.org local development directory.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
+

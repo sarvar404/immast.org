@@ -10,14 +10,20 @@ $splCoeArray = $objSpeciality->getFields("*", "status='1'", "priority", '');
 $id = $_GET['linkid'];
 $queryId = "SELECT * FROM links WHERE short_url='$id' AND link_status='1'";
 $rec = mysqli_query($objLinks->connect(), $queryId);
-$count = mysqli_num_rows($rec);
-if ($count == 0) {
-  header("location:" . SITE_ROOT . "404.php");
+$fetch = $rec ? mysqli_fetch_array($rec, MYSQLI_ASSOC) : false;
+if (!$fetch) {
+  http_response_code(404);
+  require __DIR__ . '/404.php';
+  exit;
 }
-$fetch = mysqli_fetch_array($rec);
 $linkid  =  $fetch['link_id'];
 $getLink =  $objLinks->getRow("link_id=" . $linkid);
 $pgContent = $objContent->getRow("link_id='$linkid'");
+if (!$pgContent || trim((string) ($pgContent['link_contents'] ?? '')) === '') {
+  http_response_code(404);
+  require __DIR__ . '/404.php';
+  exit;
+}
 if (in_array($fetch['short_url'], array('training-courses', 'technology-equipment-instruments', 'research-innovation'), true)) {
   if (session_id() === '') {
     session_start();

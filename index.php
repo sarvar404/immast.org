@@ -226,7 +226,7 @@ $banner_array = $obBanner->getFields("media_title,banner_image", "media_status='
                     ">28000</div><span style="
                         display: inline-block; color:#3055A6; font-size:40px;
                     ">+</span>
-          <h5>Healthcare Professional <br>Trained</h5>
+          <h5>Healthcare Professionals <br>Trained</h5>
         </div> -->
         <div class="col-sm-2 col-xs-2 col-md-2 col-lg-2 my-2 stats">
           <?php
@@ -239,7 +239,7 @@ $banner_array = $obBanner->getFields("media_title,banner_image", "media_status='
                     "><?php echo $Healthcare['indicator_value'] ?? 0 ?></div><span style="
                         display: inline-block; color:#3055A6; font-size:40px;
                     ">+</span>
-          <h5>Healthcare Professional <br>Trained</h5>
+          <h5>Healthcare Professionals <br>Trained</h5>
         </div>
 
         <!-- <div class="col-sm-2 col-xs-2 col-md-2 col-lg-2 my-2 stats">

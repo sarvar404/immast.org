@@ -1,26 +1,12 @@
-<?php 
-include('include/jgh_header.php');
-
-$objContent = new tblOp('pagecontents');
-$objLinks    = new links('links');
-
-$id = 'testimonials';
-$queryId = "SELECT * FROM links WHERE short_url='$id' AND link_status='1'";
-$rec = mysqli_query($objLinks->connect(), $queryId);
-$count = mysqli_num_rows($rec);
-if($count==0)
-{
-header("location:".SITE_ROOT."404.php");
-}
-$fetch = mysqli_fetch_array($rec);
-$linkid	=	$fetch['link_id'];
-$getLink =	$objLinks->getRow("link_id=".$linkid);
-$pgContent = $objContent->getRow("link_id='$linkid'");
+<?php
+include('include/config.php');
+require_once('class/tblOp.php');
+require_once('include/mscFunctions.php');
 
  $year = date('Y');
  define("COUNTNEWS", 100);
 $objNews    	= new tblOp("success_stories");
-$pgNo			= 	$_GET["pgNo"] 	? $_GET["pgNo"] : 1;
+$pgNo			= isset($_GET["pgNo"]) ? max(1, (int) $_GET["pgNo"]) : 1;
 $from			= 	$pgNo * COUNTNEWS - COUNTNEWS;
 
 $urlPgNo		= " <li class='page-item'><a class='page-item' href=".SITE_ROOT."testimonials/{pgNo}>{pgTxt}</a></li>";
@@ -30,6 +16,11 @@ $where  		= 	"status = '1' OR  video_file_type='C' OR video_file_type='F' OR vid
 $fetchArray	=	$objNews->getLimit($from, COUNTNEWS,$where,"priority ",$fields ); 
 $totalPages	= 	$objNews->count($where);
 $totalPages	= 	ceil($totalPages/COUNTNEWS);
+if (!$fetchArray) {
+  http_response_code(404);
+  require __DIR__ . '/404.php';
+  exit;
+}
 
 ?><!doctype html>
 <html lang="en">
