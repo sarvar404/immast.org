@@ -11,9 +11,9 @@ error_reporting(0);
 	$osDateInstall_array = array("a" => "p","b" => "g", "c" => "s");
 	extract($osDateInstall_array);
 
-	$siteHost = strtolower(parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), PHP_URL_HOST) ?: 'localhost');
-	$isLocalSite = in_array($siteHost, array('localhost', '127.0.0.1'), true);
-	$isDevSite = $siteHost === 'devimmast.sunpharma.io';
+	require_once __DIR__ . '/site_environment.php';
+	$siteEnvironment = immast_site_environment();
+	$isDevSite = $siteEnvironment['is_dev'];
 
 	if ($isDevSite) {
 		define("DB_USER", "devimmast");
@@ -28,11 +28,7 @@ error_reporting(0);
 		define("DB_HOST", "127.0.0.1");
 	}
 
-	$forwardedProto = strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')[0]));
-	$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $forwardedProto === 'https' || $isDevSite;
-	$siteScheme = $isHttps ? 'https://' : 'http://';
-	$sitePath = $isLocalSite ? '/immast.org/' : '/';
-	define("SITE_ROOT", $siteScheme . $siteHost . $sitePath);
+	define("SITE_ROOT", $siteEnvironment['site_root']);
 
 	define("DIR_ROOT", dirname(__DIR__) . DIRECTORY_SEPARATOR);	
 	define("STAR", "&nbsp;<span class='error'>*</span>");

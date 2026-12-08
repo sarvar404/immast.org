@@ -152,7 +152,7 @@
 </footer>
 <!-- Footer -->
 
-<a href="https://immast.org/enquiry-form.php" class="query-btn border ">Enquire About a Course</a>
+<a href="<?= SITE_ROOT ?>enquiry-form.php" class="query-btn border ">Enquire About a Course</a>
 
 <script src="<?= SITE_ROOT; ?>assets/js/jquery-3.6.0.js"></script>
     <!-- Option 1: Bootstrap Bundle with Popper -->

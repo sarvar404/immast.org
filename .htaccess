@@ -1,5 +1,10 @@
 Options +FollowSymlinks
 RewriteEngine On
+# Enable HSTS
+<If "%{HTTPS} == 'on'">
+    Header onsuccess unset Strict-Transport-Security
+    Header always set Strict-Transport-Security "max-age=31536000"
+</If>
  
 RewriteRule ^([a-zA-Z0-9_-]+)$ content.php?linkid=$1 [L]
 

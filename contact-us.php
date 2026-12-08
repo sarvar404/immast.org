@@ -1,5 +1,13 @@
 <?php
 include('include/config.php');
+require_once __DIR__ . '/include/contact_captcha.php';
+if (session_id() === '') {
+  session_start();
+}
+$contactCaptcha = contact_captcha_settings($siteEnvironment['environment']);
+if (empty($_SESSION['contact_csrf_token'])) {
+  $_SESSION['contact_csrf_token'] = bin2hex(random_bytes(32));
+}
 ?><!doctype html>
 <html lang="en">
   <head>
@@ -8,7 +16,7 @@ include('include/config.php');
     <meta name="viewport" content="width=device-width, initial-scale=1">
      <?php include('include/header_css.php'); ?>
     <title>Contact Us - IMMAST</title>
-	<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	<?php if ($contactCaptcha['enabled']) { ?><script src="https://www.google.com/recaptcha/api.js" async defer></script><?php } ?>
   </head>
   <body>
      <?php include('include/header.php'); ?>
@@ -80,7 +88,9 @@ include('include/config.php');
 
             <!-- Grid column -->
             <div class="col-lg-5 mb-lg-0 mb-4">
-               <form action="<?php echo SITE_ROOT?>contact_act.php" id="contact-form" method="post">
+               <form action="<?= SITE_ROOT ?>contact-submit.php" id="contact-form" method="post">
+              <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['contact_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+              <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field blank</label><input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
               <!-- Form with header -->
               <div class="card contact-form-wrapper">
                 <div class="card-body">
@@ -91,29 +101,32 @@ include('include/config.php');
                   <!-- Body -->
                   <div class="md-form">
                     <label for="form-name">Your name</label>
-                    <input type="text" id="form-name" name="txt_name"  class="form-control" required>
+                    <input type="text" id="form-name" name="txt_name" maxlength="150" class="form-control" required>
                   </div>
                   <div class="md-form">
                     <label for="form-email">Your email</label>
-                    <input type="text" id="form-email" name="txt_email"  class="form-control" required>
+                    <input type="email" id="form-email" name="txt_email" maxlength="255" class="form-control" required>
                   </div>
                   <div class="md-form">
                     <label for="form-email">Your mobile</label>
-                    <input type="text" id="form-email" name="txt_phone"  class="form-control" >
+                    <input type="tel" id="form-mobile" name="txt_phone" maxlength="20" pattern="[+]?[0-9(). -]{7,20}" class="form-control" required>
                   </div>
                   <div class="md-form">
                     <label for="form-Subject">Subject</label>
-                    <input type="text" id="form-Subject" name="txt_subject" class="form-control" required>
+                    <input type="text" id="form-Subject" name="txt_subject" maxlength="255" class="form-control" required>
                   </div>
                   <div class="md-form">
                     <label for="form-text">Your message</label>
-                    <textarea id="form-text" class="form-control md-textarea" name="txt_message"  rows="3" required></textarea>
+                    <textarea id="form-text" class="form-control md-textarea" name="txt_message" maxlength="10000" rows="3" required></textarea>
                   </div>
-				  <div class="col-12 learts-mb-30"><div class="g-recaptcha" data-sitekey="6LdQt3QgAAAAAIXTvpIAKuVu0XbBo2CzfUNpl7Qo" data-callback="verifyCaptcha" data-expired-callback="recaptchaExpired"></div>
-								<input type="hidden" name="captchaval" id="captchaval" value="" required>
+				  <?php if ($contactCaptcha['enabled']) { ?>
+				  <div class="col-12 learts-mb-30"><div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($contactCaptcha['site_key'], ENT_QUOTES, 'UTF-8') ?>" data-callback="verifyCaptcha" data-expired-callback="recaptchaExpired"></div>
+								<input type="hidden" name="captchaval" id="captchaval" value="">
 								</div>
+				  <?php } ?>
+                  <div id="contact-form-status" class="mt-2" role="status" aria-live="polite"></div>
                   <div class="text-center">
-                    <button class="btn btn-primary" style="width: 100%;">Submit</button>
+                    <button id="contact-submit" type="submit" class="btn btn-primary" style="width: 100%;">Submit</button>
                   </div>
                 </div>
               </div>
@@ -171,15 +184,67 @@ include('include/config.php');
       </div>
     </div>
     <!-- content area -->
+<?php include('include/footer.php'); ?>
+<style>
+  .contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>
 <script>
-function verifyCaptcha(token) 
-   {
-				$('#captchaval').val(token);
-							
-	}
- function recaptchaExpired(){
-       $('#captchaval').val('');
-    }	
+const contactCaptchaEnabled = <?= $contactCaptcha['enabled'] ? 'true' : 'false' ?>;
+function verifyCaptcha(token) {
+  const field = document.getElementById('captchaval');
+  if (field) field.value = token;
+}
+function recaptchaExpired() {
+  const field = document.getElementById('captchaval');
+  if (field) field.value = '';
+}
+
+document.getElementById('contact-form').addEventListener('submit', async function (event) {
+  event.preventDefault();
+  if (!this.reportValidity()) return;
+
+  const form = this;
+  const submitButton = document.getElementById('contact-submit');
+  const status = document.getElementById('contact-form-status');
+  submitButton.disabled = true;
+  status.textContent = 'Submitting…';
+  status.className = 'mt-2';
+
+  try {
+    const submissionData = new FormData(form);
+    // Browsers and password managers may autofill the visually hidden honeypot.
+    // Keep it out of normal user submissions; the endpoint still checks it for
+    // direct/non-AJAX requests.
+    submissionData.delete('website');
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: submissionData,
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json' }
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      status.textContent = result.message || 'Your message could not be submitted. Please try again.';
+      status.className = 'mt-2 text-danger';
+      if (result.errors && result.errors.captcha && contactCaptchaEnabled && window.grecaptcha) {
+        window.grecaptcha.reset();
+        recaptchaExpired();
+      }
+      return;
+    }
+
+    status.textContent = result.message;
+    status.className = 'mt-2 text-success';
+    form.reset();
+    if (result.csrfToken) form.elements.csrf_token.value = result.csrfToken;
+    if (contactCaptchaEnabled && window.grecaptcha) window.grecaptcha.reset();
+  } catch (error) {
+    status.textContent = 'Your message could not be submitted. Please try again later.';
+    status.className = 'mt-2 text-danger';
+  } finally {
+    submitButton.disabled = false;
+  }
+});
 </script>
   
 <?php include('include/footer.php'); ?>

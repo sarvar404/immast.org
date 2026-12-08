@@ -24,6 +24,8 @@
 
 ob_start() ;
 
+require_once dirname(__FILE__) . '/../../../../../include/fckeditor_auth.php' ;
+
 require('./config.php') ;
 require('./util.php') ;
 require('./io.php') ;

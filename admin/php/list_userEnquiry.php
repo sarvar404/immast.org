@@ -138,7 +138,7 @@ $paginationStr 	= $objJobs->getPageLinkNew($_SESSION['search']['pgNo'], $totalPa
 				<!-- <td>Category</td> -->
 
 				 <td>
-				 <a href="https://immast.org/admin/php/excel_userEnquiry.php" style="border: 1px solid black; textdecoration:none;padding:2px;">Export in Excel</a>
+				 <a href="<?= SITE_ROOT ?>admin/php/excel_userEnquiry.php" style="border: 1px solid black; textdecoration:none;padding:2px;">Export in Excel</a>
 					<!-- <form name="f1"  action="" method="post">
 
 						<select name="job_category" class="textbox" onchange="location.href='list_listJobs.php?pgNo=<?php echo $pgNo?>&lid=<?php echo $lid?>&linkId=<?php echo $linkId?>&type='+this.value">

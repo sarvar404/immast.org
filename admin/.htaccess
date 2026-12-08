@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "(^error_log$|~$|\.bak$|\.old$)">
+    Require all denied
+</FilesMatch>

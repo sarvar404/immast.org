@@ -23,7 +23,6 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <?php include('include/header_css.php'); ?>
   <title>Enquiry - IMMAST</title>
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body>
@@ -142,10 +141,6 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
                                     <input type="text" class="ww-25 mx-3 py-1" name="state" required>
                                 </p>
                             </div>
-							<div class="col-sm12 my-1">
-							<!-- reCAPTCHA widget -->
-							<div class="g-recaptcha" data-sitekey="6Ld0pWsqAAAAAI7syztmciBb0LDF-gPj3UEkYw5D"></div>
-							</div>
                         </div>
             <div class="column one" style="width: 125px;margin-right: 0;margin-top: 15px;">
               <input type="submit" value="Send" class="btn btn-warning" />

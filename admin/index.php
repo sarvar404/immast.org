@@ -6,8 +6,6 @@ if($_GET['login'] == "error"){
 
 $con=mysqli_connect(DB_HOST,DB_USER,DB_PASS,DB_DATABASE);
 
-define("SITE_ROOT", 'https://preferableprojects.in/snh/');
-
 $_queryLogo1 = "SELECT * FROM bannerManagement WHERE status='1'";
 $_recLogo1 = mysqli_query($con, $_queryLogo1);
 $_fetchLogo1 = mysqli_fetch_array($_recLogo1);

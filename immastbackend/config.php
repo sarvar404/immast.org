@@ -16,9 +16,9 @@ error_reporting(0);
 	define("DB_PASS", "");
 	define("DB_DATABASE", "c0_immast_site");
 	define("DB_HOST", "127.0.0.1");	
-	$siteScheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
-	$sitePath = in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), array('localhost', '127.0.0.1')) ? '/immast.org/' : '/';
-	define("SITE_ROOT", $siteScheme . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $sitePath);
+	require_once dirname(__DIR__) . '/include/site_environment.php';
+	$siteEnvironment = immast_site_environment();
+	define("SITE_ROOT", $siteEnvironment['site_root']);
 
 	define("DIR_ROOT", dirname(__DIR__) . DIRECTORY_SEPARATOR);	
 	define("STAR", "&nbsp;<span class='error'>*</span>");

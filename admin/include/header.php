@@ -299,7 +299,7 @@ else
 
 										<td><img src="../images/ico-stat.gif" hspace="5"/></td>
 
-										<td valign="middle" class="border_clss"><a href="https://immast.org/admin/php/list_userEnquiry.php?pgNo=1" class="item_nav">User Enquiry</a></td>
+										<td valign="middle" class="border_clss"><a href="<?= SITE_ROOT ?>admin/php/list_userEnquiry.php?pgNo=1" class="item_nav">User Enquiry</a></td>
 
 										<td></td>
 

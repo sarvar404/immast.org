@@ -54,7 +54,7 @@
 
 
     <!-- enquiry form -->
-    <a href="" title="" style="position: fixed; bottom: 450px; color: #fff; z-index: 11111; display: inline-block; padding: 15px 35px; background: #2dbaf8; font-size: 26px; transform: rotate(270deg); right:-61px;" data-bs-toggle="modal" data-bs-target="#exampleModal">Enquire Now</a>
+    <a href="#exampleModal" title="" style="position: fixed; bottom: 450px; color: #fff; z-index: 11111; display: inline-block; padding: 15px 35px; background: #2dbaf8; font-size: 26px; transform: rotate(270deg); right:-61px;" data-bs-toggle="modal" data-bs-target="#exampleModal">Enquire Now</a>
 
     <!-- Enquiry Form -->
     <!-- Modal -->

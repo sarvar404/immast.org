@@ -1,130 +1,58 @@
 <?php
+require_once __DIR__ . '/include/config.php';
 
-header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");    // Date in the past
-header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
-//header ("Cache-Control: no-cache, must-revalidate");  // HTTP/1.1
-header("Cache-control: private");
-header("Pragma: no-cache");
-
-define("DB_USER", "c0_immast_site");
-define("DB_PASS", "xzrhTTmAL!L8");
-define("DB_DATABASE", "c0_immast_site");
-define("DB_HOST", "localhost");
-
-$host = DB_HOST;
-$name = DB_DATABASE;
-$user = DB_USER;
-$pass = DB_PASS;
-
-$conn = new PDO("mysql:host=" . $host . ";dbname=" . $name . "", $user, $pass);
-
-ob_start();
-session_start();
-if ($_POST) {
-  // print_r($_POST);
-  // die();
-  $name = $_POST['name'];
-  $email = $_POST['email'];
-  $phone = $_POST['phone'];
-  $course = $_POST['course'];
-  $specialty = $_POST['specialty'];
-  $date = $_POST['date'];
-  $city = $_POST['city'];
-  $state = $_POST['state'];
-  // $sp = $_POST['speciality'];
-
-  $txt_message = $_POST['txt_message'];
-  
-  // Storing google recaptcha response
-    // in $recaptcha variable
-    $recaptcha = $_POST['g-recaptcha-response'];
-
-    // Put secret key here, which we get
-    // from google console
-    $secret_key = '6Ld0pWsqAAAAAMC30fwESAJPLkKDLIpxELWurIxK';
-
-    // Hitting request to the URL, Google will
-    // respond with success or error scenario
-    $url = 'https://www.google.com/recaptcha/api/siteverify?secret='
-          . $secret_key . '&response=' . $recaptcha;
-
-    // Making request to verify captcha
-    $response = file_get_contents($url);
-
-    // Response return by google is in
-    // JSON format, so we have to parse
-    // that json
-    $response = json_decode($response);
-	
-	// Checking, if response is true or not
-    if ($response->success == true) {
-
-  $ins = "INSERT INTO `enquiry`(`name`, `email`, `phone`, `query`, specialty, city, state, enquiry_date) VALUES ('$name', '$email', '$phone', '$course', '$specialty', '$city', '$state', '$date')";
-  $qur = $conn->prepare($ins);
-  $qur->execute();
-
-
-  if ($qur) {
-    $message = '<html>
-            <head>
-
-                <title>Enquiry</title>
-
-                </head>
-
-      <table width="80%" border="0"  bordercolor="red" align="center" cellpadding="2" cellspacing="2" bgcolor="#EEEEEE" >
-
-        <tr valign="top" class="text"> 
-
-        <td valign="middle" style="font-family:Arial, Helvetica, sans-serif; font-size:10pt; font-weight:bold; color:#000000; padding-left:30px;  border:1px solid #999999;">Name:</td>
-
-            <td style="width:50%; padding-left:20px;  border:1px solid #999999;"">' . $name . '</td>
-
-            </tr>
-
-        <tr valign="top" class="text"> 
-
-            <td valign="middle" style="font-family:Arial, Helvetica, sans-serif; font-size:10pt; font-weight:bold; color:#000000; padding-left:30px;  border:1px solid #999999;">Phone:</td>
-
-            <td style="width:50%; padding-left:20px;  border:1px solid #999999;"">' . $phone . '</td>
-
-            </tr>
-
-        <tr valign="top" class="text"> 
-
-            <td valign="middle" style="font-family:Arial, Helvetica, sans-serif; font-size:10pt; font-weight:bold; color:#000000; padding-left:30px;  border:1px solid #999999;">Email:</td>
-
-            <td style="width:50%; padding-left:20px;  border:1px solid #999999;"">' . $email . '</td>
-
-            </tr>
-
-          <tr valign="top" class="text"> 
-            <td style="width:50%; padding-left:20px;  border:1px solid #999999;"">
-            <b>Specialty</b><br>
-            I am Interested in attending <u>' . $course . '</u>scheduled on ' . $date . '
-            City ' . $city . ' State ' . $state . ' </td>
-          </tr>
-  </table>
-  </body>
-  </html>';
-
-    $to = "Shikha.Rudraraju@immast.org,Sandhya.Mourya@immast.org,Surendra.Kamath@immast.org,NehaMaity.immast@immast.org";
-
-    $subject = "Query From : " . $name;
-
-    $headers = "MIME-Version: 1.0" . "\r\n";
-    $headers .= "Content-type:text/html;charset=iso-8859-1" . "\r\n";
-    $headers .= 'From: immast.org' . "\r\n";
-
-    mail($to, $subject, $message, $headers);
-
-    mail($email, $subject, $message, "From : immast.org");
-
-    header("location:thankyou.php");
-  } else {
-    header('location:enquiry-form.php');
-  }
-	} else {
-    header('location:enquiry-form.php');
-  }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+	header('Location: enquiry-form.php');
+	exit;
 }
+
+if (!isset($connection) || !($connection instanceof mysqli) || !mysqli_set_charset($connection, 'utf8mb4')) {
+	error_log('Inquiry form database connection is unavailable.');
+	header('Location: enquiry-form.php?error=submit');
+	exit;
+}
+
+$fields = array(
+	'name' => isset($_POST['name']) && is_string($_POST['name']) ? trim($_POST['name']) : '',
+	'email' => isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '',
+	'phone' => isset($_POST['phone']) && is_string($_POST['phone']) ? trim($_POST['phone']) : '',
+	'course' => isset($_POST['course']) && is_string($_POST['course']) ? trim($_POST['course']) : '',
+	'specialty' => isset($_POST['specialty']) && is_string($_POST['specialty']) ? trim($_POST['specialty']) : '',
+	'date' => isset($_POST['date']) && is_string($_POST['date']) ? trim($_POST['date']) : '',
+	'city' => isset($_POST['city']) && is_string($_POST['city']) ? trim($_POST['city']) : '',
+	'state' => isset($_POST['state']) && is_string($_POST['state']) ? trim($_POST['state']) : ''
+);
+
+if ($fields['name'] === '' || !filter_var($fields['email'], FILTER_VALIDATE_EMAIL) || $fields['phone'] === '' ||
+	$fields['course'] === '' || $fields['date'] === '' || $fields['city'] === '' || $fields['state'] === '') {
+	header('Location: enquiry-form.php?error=invalid');
+	exit;
+}
+
+$statement = mysqli_prepare($connection, 'INSERT INTO `enquiry` (`name`, `email`, `phone`, `query`, `specialty`, `city`, `state`, `enquiry_date`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+if (!$statement) {
+	error_log('Inquiry form database statement could not be prepared.');
+	header('Location: enquiry-form.php?error=submit');
+	exit;
+}
+
+mysqli_stmt_bind_param($statement, 'ssssssss', $fields['name'], $fields['email'], $fields['phone'], $fields['course'], $fields['specialty'], $fields['city'], $fields['state'], $fields['date']);
+$stored = mysqli_stmt_execute($statement);
+mysqli_stmt_close($statement);
+
+if (!$stored) {
+	error_log('Inquiry form database insert failed.');
+	header('Location: enquiry-form.php?error=submit');
+	exit;
+}
+
+$message = "Name: {$fields['name']}\nEmail: {$fields['email']}\nPhone: {$fields['phone']}\nSpecialty: {$fields['specialty']}\nCourse: {$fields['course']}\nScheduled on: {$fields['date']}\nCity: {$fields['city']}\nState: {$fields['state']}";
+$recipients = 'Shikha.Rudraraju@immast.org,Sandhya.Mourya@immast.org,Surendra.Kamath@immast.org,NehaMaity.immast@immast.org';
+$subject = 'Query From: ' . str_replace(array("\r", "\n"), '', $fields['name']);
+$headers = "From: immast.org\r\n";
+@mail($recipients, $subject, $message, $headers);
+@mail($fields['email'], $subject, $message, $headers);
+
+header('Location: thankyou.php');
+exit;
+?>

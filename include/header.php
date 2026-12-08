@@ -47,7 +47,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
               <!--new menu-->
               <div class="overlay-content">
                   <ul class="menu">
-                      <li><a href="">Home</a></li>
+                      <li><a href="<?= SITE_ROOT ?>">Home</a></li>
 
 			<li><a href="//courses.immast.org/my" id="dashboard_link" >Dashboard</a></li>
 
@@ -75,7 +75,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                         </ul>
                       </li>
                       
-                      <li><a href="courses-workshops">Courses & Workshops	</a>
+                      <li><a href="<?= SITE_ROOT ?>courses-workshops">Courses & Workshops	</a>
                         <!--<ul class="sub-menu">-->
                         
                         <!--  <li><a href="javascript:void(0);">Hybrid &raquo;</a>-->
@@ -144,7 +144,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                       <li><a href="javascript:void(0);">Careers & Opportunities &raquo;</a>
                         <ul class="sub-menu">
                           <!--This works fine-->
-                          <li><a href="" title="">Internships for Management Graduates / Communication & Media Graduates</a></li>
+                          <li><a href="<?= SITE_ROOT ?>career.php" title="">Internships for Management Graduates / Communication & Media Graduates</a></li>
                           <li><a href="<?= SITE_ROOT ?>career.php" title="">Vacancies / Teaching Positions</a></li>
                         </ul>
                       </li>
@@ -156,14 +156,14 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                           <li><a href="" title="">Register for a Course</a></li>
                           <li><a href="" title="">Book a Practice session (Tissue/Simulator) </a></li>
                           <li><a href="" title="">Request photos/Certificates – Group photo as well as individual photos (contact@immast.org)</a></li>
-                          <li><a href="" title="">Access Post-Course material (Link to Knowledge Repository)</a></li>
+                          <li><a href="<?= SITE_ROOT ?>knowledge-repository" title="">Access Post-Course material (Link to Knowledge Repository)</a></li>
                         </ul>
                       </li>-->
                       
                       <li><a href="javascript:void(0);">Knowledge Repository &raquo;</a>
                         <ul class="sub-menu">
                           <!--This works fine-->
-                          <li><a href="" title="">Submit article</a></li>
+                          <li><a href="<?= SITE_ROOT ?>knowledge-repository" title="">Submit article</a></li>
                           <!--<li><a href="" title="">Blogs/Newsletters</a></li>
                           <li><a href="" title="">Videos</a></li>
                           <li><a href="" title="">Pre Course/Post Course</a></li>-->
@@ -245,7 +245,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                 <a class="nav-link" aria-current="page" href="<?= SITE_ROOT?>about-us.php">About Us</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" aria-current="page" href="courses-workshops">Courses & Workshops	</a>
+                <a class="nav-link" aria-current="page" href="<?= SITE_ROOT ?>courses-workshops">Courses & Workshops	</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" aria-current="page" href="<?= SITE_ROOT ?>training-courses">Collaborate with us</a>
@@ -257,7 +257,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                 <a class="nav-link" aria-current="page" href="<?= SITE_ROOT ?>alumni-connect">Alumni Connect</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" aria-current="page" href="#">Knowledge Repository</a>
+                <a class="nav-link" aria-current="page" href="<?= SITE_ROOT ?>knowledge-repository">Knowledge Repository</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" aria-current="page" href="<?= SITE_ROOT?>faqs.php">FAQs</a>
