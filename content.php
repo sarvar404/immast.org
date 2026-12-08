@@ -18,6 +18,14 @@ $fetch = mysqli_fetch_array($rec);
 $linkid  =  $fetch['link_id'];
 $getLink =  $objLinks->getRow("link_id=" . $linkid);
 $pgContent = $objContent->getRow("link_id='$linkid'");
+if (in_array($fetch['short_url'], array('training-courses', 'technology-equipment-instruments', 'research-innovation'), true)) {
+  if (session_id() === '') {
+    session_start();
+  }
+  if (empty($_SESSION['course_interest_csrf_token'])) {
+    $_SESSION['course_interest_csrf_token'] = bin2hex(random_bytes(32));
+  }
+}
 $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,link_url", "link_parent_id='166' AND link_status='1'", "link_priority", "");
 
 ?>
@@ -131,7 +139,54 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
       <div class="col-sm-10" style="width:100%;">
         <?php
         if ($pgContent['link_contents'] != '') {
-          echo stripslashes($pgContent['link_contents']);
+          $pageHtml = stripslashes($pgContent['link_contents']);
+          $hostAwareImagePages = array('history-immast', 'our-team', 'our-faculty', 'accreditations-affiliations');
+          if (in_array($fetch['short_url'], $hostAwareImagePages, true)) {
+            $pageHtml = preg_replace_callback(
+              '~(<img\b[^>]*\bsrc\s*=\s*)(["\'])(.*?)\2~i',
+              function ($matches) {
+                $source = html_entity_decode($matches[3], ENT_QUOTES, 'UTF-8');
+                $parts = parse_url($source);
+                if (!is_array($parts) || empty($parts['host']) || empty($parts['path'])) {
+                  return $matches[0];
+                }
+
+                $host = strtolower($parts['host']);
+                $path = $parts['path'];
+                if (in_array($host, array('immast.org', 'www.immast.org'), true)) {
+                  if (!preg_match('~\A/(?:userfiles|images|assets)/~', $path)) {
+                    return $matches[0];
+                  }
+                } elseif ($host === 'preferableprojects.in' && strpos($path, '/immast/userfiles/') === 0) {
+                  $path = substr($path, strlen('/immast'));
+                } else {
+                  return $matches[0];
+                }
+
+                $localUrl = SITE_ROOT . ltrim($path, '/');
+                if (isset($parts['query'])) {
+                  $localUrl .= '?' . $parts['query'];
+                }
+                if (isset($parts['fragment'])) {
+                  $localUrl .= '#' . $parts['fragment'];
+                }
+
+                return $matches[1] . $matches[2] . htmlspecialchars($localUrl, ENT_QUOTES, 'UTF-8') . $matches[2];
+              },
+              $pageHtml
+            );
+          }
+          if (in_array($fetch['short_url'], array('training-courses', 'technology-equipment-instruments', 'research-innovation'), true)) {
+            $courseInterestSource = $fetch['short_url'];
+            ob_start();
+            include __DIR__ . '/include/course_interest_form.php';
+            $courseInterestForm = ob_get_clean();
+            $pageHtml = preg_replace('~<form\b[^>]*>.*?</form>~is', $courseInterestForm, $pageHtml, 1, $formCount);
+            if ($formCount === 0) {
+              $pageHtml .= $courseInterestForm;
+            }
+          }
+          echo $pageHtml;
         } else {
         ?>
           Coming Soon.....!

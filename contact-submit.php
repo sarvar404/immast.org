@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/include/config.php';
-require_once __DIR__ . '/include/contact_captcha.php';
+require_once __DIR__ . '/include/recaptcha.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
@@ -63,15 +63,14 @@ $errors = array();
 $nameLength = function_exists('mb_strlen') ? mb_strlen($fields['name'], 'UTF-8') : strlen($fields['name']);
 $subjectLength = function_exists('mb_strlen') ? mb_strlen($fields['subject'], 'UTF-8') : strlen($fields['subject']);
 
-if ($fields['name'] === '' || $nameLength > 150 || preg_match('//u', $fields['name']) !== 1) {
-	$errors['txt_name'] = 'Enter your name (up to 150 characters).';
+if ($fields['name'] === '' || $nameLength > 20 || preg_match('/\A\p{L}+(?: \p{L}+)*\z/u', $fields['name']) !== 1) {
+	$errors['txt_name'] = 'Enter a name using letters and spaces only (up to 20 characters).';
 }
 if ($fields['email'] === '' || strlen($fields['email']) > 255 || !filter_var($fields['email'], FILTER_VALIDATE_EMAIL)) {
 	$errors['txt_email'] = 'Enter a valid email address.';
 }
-$mobileDigits = preg_replace('/\D+/', '', $fields['mobile']);
-if ($fields['mobile'] === '' || strlen($fields['mobile']) > 20 || !preg_match('/\A\+?[0-9().\s-]+\z/', $fields['mobile']) || strlen($mobileDigits) < 7 || strlen($mobileDigits) > 15) {
-	$errors['txt_phone'] = 'Enter a valid mobile number.';
+if (!preg_match('/\A[0-9]{10}\z/', $fields['mobile'])) {
+	$errors['txt_phone'] = 'Enter a mobile number using exactly 10 digits.';
 }
 if ($fields['subject'] === '' || $subjectLength > 255 || preg_match('//u', $fields['subject']) !== 1) {
 	$errors['txt_subject'] = 'Enter a subject (up to 255 characters).';
@@ -91,18 +90,15 @@ if (!empty($errors)) {
 	contact_json_response(422, false, 'Please correct the highlighted fields.', $errors);
 }
 
-$captchaSettings = contact_captcha_settings($siteEnvironment['environment']);
-if ($captchaSettings['enabled']) {
-	$captchaToken = isset($_POST['g-recaptcha-response']) && is_string($_POST['g-recaptcha-response'])
-		? trim($_POST['g-recaptcha-response'])
-		: (isset($_POST['captchaval']) && is_string($_POST['captchaval']) ? trim($_POST['captchaval']) : '');
-	if ($captchaSettings['secret_key'] === '') {
-		error_log('Contact form CAPTCHA secret is not configured for this environment.');
-		contact_json_response(503, false, 'The contact form is temporarily unavailable. Please try again later.');
-	}
-	if ($captchaToken === '' || !contact_captcha_verify($captchaToken, $captchaSettings['secret_key'], $siteEnvironment['environment'])) {
-		contact_json_response(422, false, 'Please complete the CAPTCHA and try again.', array('captcha' => 'CAPTCHA verification failed.'));
-	}
+$captchaToken = isset($_POST['g-recaptcha-response']) && is_string($_POST['g-recaptcha-response'])
+	? trim($_POST['g-recaptcha-response'])
+	: '';
+if (immast_recaptcha_secret_key() === '') {
+	error_log('Contact form CAPTCHA secret is not configured.');
+	contact_json_response(503, false, 'The contact form is temporarily unavailable. Please try again later.');
+}
+if (!immast_recaptcha_verify($captchaToken, $siteEnvironment['environment'])) {
+	contact_json_response(422, false, 'Please complete the CAPTCHA and try again.', array('captcha' => 'CAPTCHA verification failed.'));
 }
 
 if (!isset($connection) || !($connection instanceof mysqli)) {

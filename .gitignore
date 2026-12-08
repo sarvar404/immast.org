@@ -2,3 +2,5 @@ error/*
 stats/*
 
 /immast.org.zip
+/.env
+/pdf/*.pdf

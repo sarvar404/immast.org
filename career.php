@@ -1,5 +1,16 @@
 <?php 
 include('include/config.php');
+require_once __DIR__ . '/include/recaptcha.php';
+if (session_id() === '') {
+  session_start();
+}
+$careerCaptchaSiteKey = immast_recaptcha_site_key();
+$careerFormError = isset($_SESSION['career_form_error']) ? $_SESSION['career_form_error'] : '';
+unset($_SESSION['career_form_error']);
+if (empty($_SESSION['career_form_csrf_token'])) {
+  $_SESSION['career_form_csrf_token'] = bin2hex(random_bytes(32));
+}
+$careerCsrfToken = $_SESSION['career_form_csrf_token'];
 require_once("class/tblOp.php");
 require_once("class/links.php");
 require_once("include/mscFunctions.php");
@@ -109,24 +120,25 @@ $totalPages = ceil($totalPages / COUNT2);
                     <div class="card contact-form-wrapper">
                       <div class="card-body">
                         <form enctype="multipart/form-data" action="<?php echo SITE_ROOT?>careermail.php" class="contact-form" method="post">
+                          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($careerCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
                           <div class="form-header blue accent-1">
                             <h3 class="mb-2"><i class="fa fa-paper-plane"></i> Send us your updated CV</h3>
                           </div>
                           <div class="md-form">
                             <label for="form-name">Your name</label>
-                            <input type="text" id="form-name" name="txt_name" class="form-control" required>
+                            <input type="text" id="form-name" name="txt_name" maxlength="150" class="form-control" required>
                           </div>
                           <div class="md-form">
                             <label for="form-email">Your email</label>
-                            <input type="email" id="form-email" name="txt_email" class="form-control" required>
+                            <input type="email" id="form-email" name="txt_email" maxlength="255" class="form-control" required>
                           </div>
                           <div class="md-form">
                             <label for="form-phone">Your mobile</label>
-                            <input type="text" id="form-phone" name="txt_phone" class="form-control">
+                            <input type="tel" id="form-phone" name="txt_phone" maxlength="20" class="form-control" pattern="[+]?[0-9(). -]{7,20}" required>
                           </div>
                           <div class="md-form">
                             <label for="form-job">Select Position</label>
-                            <select class="form-control" name="txt_job" id="form-job">
+                            <select class="form-control" name="txt_job" id="form-job" required>
                               <option value="">Select</option>
                               <option>Nurse</option>
                               <option>Doctor</option>
@@ -136,15 +148,19 @@ $totalPages = ceil($totalPages / COUNT2);
                           </div>
                           <div class="md-form">
                             <label for="file">Upload CV</label>
-                            <input type="file" id="file" name="txt_cv" class="form-control">
+                            <input type="file" id="file" name="txt_cv" class="form-control" accept=".pdf,application/pdf" required>
+                            <small class="form-text text-muted">PDF only, maximum size 1 MB.</small>
                           </div>
                           <div class="md-form">
                             <label for="form-text">Your message</label>
                             <textarea id="form-text" class="form-control md-textarea" name="txt_message" rows="3"></textarea>
                           </div>
                           <div class="col-12 learts-mb-30">
-                            <div class="g-recaptcha" data-sitekey="6LdvdSorAAAAAJ4_ALNIDF-EFgrv7DABglEOEqYB"></div>
+                            <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($careerCaptchaSiteKey, ENT_QUOTES, 'UTF-8') ?>"></div>
                           </div>
+                          <?php if ($careerFormError !== '') { ?>
+                            <div class="alert alert-danger" role="alert"><?= htmlspecialchars($careerFormError, ENT_QUOTES, 'UTF-8') ?></div>
+                          <?php } ?>
                           <div class="text-center">
                             <button class="btn btn-primary" style="width: 100%; background:#2F54A5; border-color: #2F54A5;">SEND APPLICATION</button>
                           </div>
@@ -180,6 +196,17 @@ $totalPages = ceil($totalPages / COUNT2);
       });
     </script>
     <!-- end trim -->
+
+    <script>
+      const careerCvInput = document.getElementById('file');
+      if (careerCvInput) {
+        const validateCareerCvSize = function () {
+          const file = careerCvInput.files && careerCvInput.files[0];
+          careerCvInput.setCustomValidity(file && file.size > 1024 * 1024 ? 'The CV PDF must be 1 MB or smaller.' : '');
+        };
+        careerCvInput.addEventListener('change', validateCareerCvSize);
+      }
+    </script>
 
     <?php include('include/footer.php'); ?>
   </body>

@@ -1,5 +1,6 @@
 Options +FollowSymlinks
 RewriteEngine On
+RewriteRule ^\.env$ - [F,L]
 # Enable HSTS
 <If "%{HTTPS} == 'on'">
     Header onsuccess unset Strict-Transport-Security

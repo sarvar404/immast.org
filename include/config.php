@@ -13,15 +13,19 @@ error_reporting(0);
 
 	require_once __DIR__ . '/site_environment.php';
 	$siteEnvironment = immast_site_environment();
-	$isDevSite = $siteEnvironment['is_dev'];
 
-	if ($isDevSite) {
+	if ($siteEnvironment['environment'] === 'development') {
 		define("DB_USER", "devimmast");
 		define("DB_PASS", "Devimmast@123#");
 		define("DB_DATABASE", "devimmast");
 		define("DB_HOST", "127.0.0.1");
+	} elseif ($siteEnvironment['environment'] === 'local') {
+		define("DB_USER", "root");
+		define("DB_PASS", "");
+		define("DB_DATABASE", "c0_immast_site");
+		define("DB_HOST", "127.0.0.1");
 	} else {
-		// Keep the existing local/live database configuration for other hosts.
+		// Preserve the existing production connection values until live credentials are provided.
 		define("DB_USER", "root");
 		define("DB_PASS", "");
 		define("DB_DATABASE", "c0_immast_site");

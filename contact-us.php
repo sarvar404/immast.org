@@ -1,10 +1,13 @@
 <?php
 include('include/config.php');
-require_once __DIR__ . '/include/contact_captcha.php';
+require_once __DIR__ . '/include/recaptcha.php';
 if (session_id() === '') {
   session_start();
 }
-$contactCaptcha = contact_captcha_settings($siteEnvironment['environment']);
+$contactCaptcha = array(
+  'enabled'    => true,
+  'site_key'   => immast_recaptcha_site_key()
+);
 if (empty($_SESSION['contact_csrf_token'])) {
   $_SESSION['contact_csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -101,7 +104,7 @@ if (empty($_SESSION['contact_csrf_token'])) {
                   <!-- Body -->
                   <div class="md-form">
                     <label for="form-name">Your name</label>
-                    <input type="text" id="form-name" name="txt_name" maxlength="150" class="form-control" required>
+                    <input type="text" id="form-name" name="txt_name" maxlength="20" pattern="\p{L}+(?: \p{L}+)*" class="form-control" required title="Use letters and spaces only, up to 20 characters.">
                   </div>
                   <div class="md-form">
                     <label for="form-email">Your email</label>
@@ -109,7 +112,7 @@ if (empty($_SESSION['contact_csrf_token'])) {
                   </div>
                   <div class="md-form">
                     <label for="form-email">Your mobile</label>
-                    <input type="tel" id="form-mobile" name="txt_phone" maxlength="20" pattern="[+]?[0-9(). -]{7,20}" class="form-control" required>
+                    <input type="tel" id="form-mobile" name="txt_phone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" class="form-control" required title="Enter exactly 10 digits.">
                   </div>
                   <div class="md-form">
                     <label for="form-Subject">Subject</label>
@@ -206,6 +209,11 @@ document.getElementById('contact-form').addEventListener('submit', async functio
   const form = this;
   const submitButton = document.getElementById('contact-submit');
   const status = document.getElementById('contact-form-status');
+  if (contactCaptchaEnabled && (!window.grecaptcha || !grecaptcha.getResponse())) {
+    status.textContent = 'Please complete the CAPTCHA before submitting.';
+    status.className = 'mt-2 text-danger';
+    return;
+  }
   submitButton.disabled = true;
   status.textContent = 'Submitting…';
   status.className = 'mt-2';

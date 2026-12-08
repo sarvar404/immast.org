@@ -69,14 +69,17 @@ $faqArray = $objFaq->getFields("*","status='1'","priority",'');
 		  $i=1;
 					foreach($faqArray as $key => $val)
 					{
+						$faqCollapseId = 'faqCollapse' . (int) $val['faq_id'];
+						$faqHeadingId = 'faqHeading' . (int) $val['faq_id'];
+						$isFirstFaq = ($i === 1);
 					?>
             <div class="accordion-item">
-              <h2 class="accordion-header" id="heading<?=$val['faq_id']?>">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="<?php if($i==1) {?>true<?php }else{ ?>false<?php } ?>" aria-controls="collapseOne">
-                  <?= $i++ ?>. <?=$val['faq_question']?>.
+              <h2 class="accordion-header" id="<?= $faqHeadingId ?>">
+                <button class="accordion-button<?= $isFirstFaq ? '' : ' collapsed' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#<?= $faqCollapseId ?>" aria-expanded="<?= $isFirstFaq ? 'true' : 'false' ?>" aria-controls="<?= $faqCollapseId ?>">
+                  <?= $i ?>. <?=$val['faq_question']?>.
                 </button>
               </h2>
-              <div id="collapseOne" class="accordion-collapse collapse <?php if($i==2) {?>show <?php } ?>" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+              <div id="<?= $faqCollapseId ?>" class="accordion-collapse collapse<?= $isFirstFaq ? ' show' : '' ?>" aria-labelledby="<?= $faqHeadingId ?>" data-bs-parent="#accordionExample">
                 <div class="accordion-body">
 				<?=$val['faq_answer']?>               
 
@@ -84,6 +87,7 @@ $faqArray = $objFaq->getFields("*","status='1'","priority",'');
               </div>
             </div>
 			<?php
+						$i++;
 					}
 			?>
             
