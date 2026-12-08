@@ -187,7 +187,6 @@ if (empty($_SESSION['contact_csrf_token'])) {
       </div>
     </div>
     <!-- content area -->
-<?php include('include/footer.php'); ?>
 <style>
   .contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 </style>

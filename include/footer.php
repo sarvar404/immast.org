@@ -164,22 +164,50 @@
 <script>
     /* Open when someone clicks on the span element */
 function openNav() {
-  document.getElementById("myNav").style.width = "100%";
+  var overlay = document.getElementById("myNav");
+  if (!overlay) return;
+  overlay.style.width = "100%";
+  overlay.setAttribute("aria-hidden", "false");
 }
 
 /* Close when someone clicks on the "x" symbol inside the overlay */
 function closeNav() {
-  document.getElementById("myNav").style.width = "0%";
+  var overlay = document.getElementById("myNav");
+  if (!overlay) return;
+  overlay.style.width = "0%";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.querySelectorAll(".menu > li.is-open").forEach(function(item) {
+    item.classList.remove("is-open");
+    var toggle = item.querySelector("a.menu-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  });
 }
 
 
 </script>
 <script>
-   $('li').on('click', function(e) {
-  $(this).children('ul').toggle();
-  $(this).siblings('li').find('ul').hide();
-  e.stopPropagation();
-});
+(function() {
+  var menu = document.querySelector("#myNav .overlay-content > .menu");
+  if (!menu || menu.dataset.submenuHandlerAttached === "true") return;
+  menu.dataset.submenuHandlerAttached = "true";
+
+  menu.addEventListener("click", function(event) {
+    var toggle = event.target.closest("a.menu-toggle");
+    if (!toggle || !menu.contains(toggle)) return;
+
+    event.preventDefault();
+    var item = toggle.parentElement;
+    var shouldOpen = !item.classList.contains("is-open");
+    Array.prototype.forEach.call(item.parentElement.children, function(sibling) {
+      if (sibling === item) return;
+      sibling.classList.remove("is-open");
+      var siblingToggle = sibling.querySelector("a.menu-toggle");
+      if (siblingToggle) siblingToggle.setAttribute("aria-expanded", "false");
+    });
+    item.classList.toggle("is-open", shouldOpen);
+    toggle.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+  });
+})();
 </script>
 
   <script type="text/javascript">

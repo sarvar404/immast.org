@@ -24,6 +24,12 @@ gtag('event', 'conversion', {
      .sub-menu {
   display: none;
 }
+.overlay-content .menu > li.is-open > .sub-menu {
+  display: block;
+}
+.overlay-content .menu > li > .menu-toggle[aria-expanded="true"] {
+  color: #fff;
+}
 #menu ul li{list-style:none;}
 ul.sub-menu{
     margin:0;
@@ -36,7 +42,7 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
 </style>
 
 <!-- The overlay -->
-            <div id="myNav" class="overlay">
+            <div id="myNav" class="overlay" aria-hidden="true">
             
               <!-- Button to close the overlay navigation -->
               <a href="javascript:void(0)" class="closebtn" onClick="closeNav()">&times;</a>
@@ -51,8 +57,8 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
 
 			<li><a href="//courses.immast.org/my" id="dashboard_link" >Dashboard</a></li>
 
-                      <li><a href="javascript:void(0);">About us &raquo;</a>
-                        <ul class="sub-menu">
+                      <li><a class="menu-toggle" href="javascript:void(0);" aria-expanded="false" aria-controls="menu-about">About us &raquo;</a>
+                        <ul class="sub-menu" id="menu-about">
                           <!--This works fine-->
                           <li><a href="<?= SITE_ROOT?>about-us" title="">About IMMAST</a></li>
                           <li><a href="<?= SITE_ROOT?>history-immast" title="">History</a></li>
@@ -65,8 +71,8 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                           <li><a href="<?= SITE_ROOT?>testimonials.php" title="">What they say about us</a></li>
                         </ul>
                       </li>
-                      <li><a href="javascript:void(0);">Policies &raquo;</a>
-                        <ul class="sub-menu">
+                      <li><a class="menu-toggle" href="javascript:void(0);" aria-expanded="false" aria-controls="menu-policies">Policies &raquo;</a>
+                        <ul class="sub-menu" id="menu-policies">
                           <!--This works fine-->
                           <!-- <li><a href="<?= SITE_ROOT?>privacy-policy" title="">Privacy Policy</a></li>
                           <li><a href="<?= SITE_ROOT?>terms-and-conditions" title="">Terms and Condition</a></li> -->
@@ -129,8 +135,8 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                         </ul>-->
                       </li>
                       
-                      <li><a href="javascript:void(0);">Collaborate with us &raquo;</a>
-                        <ul class="sub-menu">
+                      <li><a class="menu-toggle" href="javascript:void(0);" aria-expanded="false" aria-controls="menu-collaborate">Collaborate with us &raquo;</a>
+                        <ul class="sub-menu" id="menu-collaborate">
                           <!--This works fine-->
                           <li><a href="<?= SITE_ROOT ?>training-courses" title="">Courses</a></li>
                           <li><a href="<?= SITE_ROOT ?>" title="">Design & Development</a></li>
@@ -141,8 +147,8 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                         </ul>
                       </li>
                       
-                      <li><a href="javascript:void(0);">Careers & Opportunities &raquo;</a>
-                        <ul class="sub-menu">
+                      <li><a class="menu-toggle" href="javascript:void(0);" aria-expanded="false" aria-controls="menu-careers">Careers & Opportunities &raquo;</a>
+                        <ul class="sub-menu" id="menu-careers">
                           <!--This works fine-->
                           <li><a href="<?= SITE_ROOT ?>career.php" title="">Internships for Management Graduates / Communication & Media Graduates</a></li>
                           <li><a href="<?= SITE_ROOT ?>career.php" title="">Vacancies / Teaching Positions</a></li>
@@ -160,8 +166,8 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                         </ul>
                       </li>-->
                       
-                      <li><a href="javascript:void(0);">Knowledge Repository &raquo;</a>
-                        <ul class="sub-menu">
+                      <li><a class="menu-toggle" href="javascript:void(0);" aria-expanded="false" aria-controls="menu-knowledge">Knowledge Repository &raquo;</a>
+                        <ul class="sub-menu" id="menu-knowledge">
                           <!--This works fine-->
                           <li><a href="<?= SITE_ROOT ?>knowledge-repository" title="">Submit article</a></li>
                           <!--<li><a href="" title="">Blogs/Newsletters</a></li>
@@ -170,8 +176,8 @@ ul.sub-menu li .sub-menu li a{font-size:20px;}
                         </ul>
                       </li>
                       
-                      <li><a href="javascript:void(0);">Frequently Asked Questions &raquo;</a>
-                        <ul class="sub-menu">
+                      <li><a class="menu-toggle" href="javascript:void(0);" aria-expanded="false" aria-controls="menu-faqs">Frequently Asked Questions &raquo;</a>
+                        <ul class="sub-menu" id="menu-faqs">
                           <!--This works fine-->
                           <li><a href="<?= SITE_ROOT?>faqs.php" title="">FAQs</a></li>
                           <li><a href="<?= SITE_ROOT?>travelling-to-the-center" title="">Travelling to the Center</a></li>

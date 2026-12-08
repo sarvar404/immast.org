@@ -146,20 +146,24 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
         <?php
         if ($pgContent['link_contents'] != '') {
           $pageHtml = stripslashes($pgContent['link_contents']);
-          $hostAwareImagePages = array('history-immast', 'our-team', 'our-faculty', 'accreditations-affiliations');
+          $hostAwareImagePages = array('history-immast', 'our-team', 'our-faculty', 'accreditations-affiliations', 'travelling-to-the-center');
           if (in_array($fetch['short_url'], $hostAwareImagePages, true)) {
             $pageHtml = preg_replace_callback(
               '~(<img\b[^>]*\bsrc\s*=\s*)(["\'])(.*?)\2~i',
               function ($matches) {
                 $source = html_entity_decode($matches[3], ENT_QUOTES, 'UTF-8');
                 $parts = parse_url($source);
-                if (!is_array($parts) || empty($parts['host']) || empty($parts['path'])) {
+                if (!is_array($parts) || empty($parts['path'])) {
                   return $matches[0];
                 }
 
-                $host = strtolower($parts['host']);
+                $host = strtolower($parts['host'] ?? '');
                 $path = $parts['path'];
-                if (in_array($host, array('immast.org', 'www.immast.org'), true)) {
+                if ($host === '' && preg_match('~\A/?(?:userfiles|images|assets)/~', $path)) {
+                  // CMS root-relative paths must stay inside the active site
+                  // base (for example /immast.org/userfiles/ locally).
+                  $path = '/' . ltrim($path, '/');
+                } elseif (in_array($host, array('immast.org', 'www.immast.org'), true)) {
                   if (!preg_match('~\A/(?:userfiles|images|assets)/~', $path)) {
                     return $matches[0];
                   }
