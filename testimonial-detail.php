@@ -8,10 +8,6 @@ $nid = $_GET['test_id'];
 
 $news_det = $objTestimonials->getRow("short_url='$nid'");
 
-echo "<pre>";
-print_r($news_det);
-die();
-
 $Count = $objTestimonials->count("short_url='$nid'");
 
 if($Count==0)
@@ -66,7 +62,7 @@ header("location:".SITE_ROOT."404.php");
           <div class="col-sm-12">
 
             <h1 class="testimonial-title"><?=$news_det['case_title']?></h1>         
-   
+              <?=stripslashes($news_det['video_script'] ?? '')?>
               <?=stripslashes($news_det['case_story'])?>
 
 

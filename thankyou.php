@@ -57,14 +57,14 @@ $LinkArray = $objLink->getFields("*","link_id='166'","");
         <div class="row">
           <div class="col-sm-3">
             <ul class="left-sub-menus">
-              <li><a href="about-us.php" title="">About Us</a></li>
-              <li><a href="" title="">History</a></li>
-              <li><a href="" title="">Vision/Quality Policy</a></li>
-              <li><a href="" title="">Our Team</a></li>
-              <li><a href="" title="">Our Faculty</a></li>
-              <li><a href="" title="">Accreditations & Affiliations</a></li>
-              <li><a href="" title="">Policies</a></li>
-              <li><a href="" title="">What they say about us</a></li>
+              <li><a href="<?= SITE_ROOT ?>about-us" title="About IMMAST">About Us</a></li>
+              <li><a href="<?= SITE_ROOT ?>history-immast" title="History">History</a></li>
+              <li><a href="<?= SITE_ROOT ?>vision-quality" title="Vision and Quality Policy">Vision/Quality Policy</a></li>
+              <li><a href="<?= SITE_ROOT ?>our-team" title="Our Team">Our Team</a></li>
+              <li><a href="<?= SITE_ROOT ?>our-faculty" title="Our Faculty">Our Faculty</a></li>
+              <li><a href="<?= SITE_ROOT ?>accreditations-affiliations" title="Accreditations and Affiliations">Accreditations & Affiliations</a></li>
+              <li><a href="<?= SITE_ROOT ?>registrations-and-cancellations-policy" title="Policies">Policies</a></li>
+              <li><a href="<?= SITE_ROOT ?>testimonials.php" title="What they say about us">What they say about us</a></li>
             </ul>
           </div>
 

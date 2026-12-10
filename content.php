@@ -146,7 +146,7 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
         <?php
         if ($pgContent['link_contents'] != '') {
           $pageHtml = stripslashes($pgContent['link_contents']);
-          $hostAwareImagePages = array('history-immast', 'our-team', 'our-faculty', 'accreditations-affiliations', 'travelling-to-the-center');
+          $hostAwareImagePages = array('history-immast', 'our-team', 'our-faculty', 'accreditations-affiliations', 'travelling-to-the-center', 'outbound-education');
           if (in_array($fetch['short_url'], $hostAwareImagePages, true)) {
             $pageHtml = preg_replace_callback(
               '~(<img\b[^>]*\bsrc\s*=\s*)(["\'])(.*?)\2~i',
@@ -182,6 +182,42 @@ $fetchParent = $objLinks->getFields("link_id,link_text,link_parent_id,short_url,
                 }
 
                 return $matches[1] . $matches[2] . htmlspecialchars($localUrl, ENT_QUOTES, 'UTF-8') . $matches[2];
+              },
+              $pageHtml
+            );
+          }
+          if ($fetch['short_url'] === 'travelling-to-the-center') {
+            $travelMapPlaces = array(
+              'Gateway of India',
+              'Marine Drive',
+              'Chhatrapati Shivaji Maharaj Terminus',
+              'Elephanta Caves',
+              'Crawford Market',
+              'Haji Ali Dargah',
+              'Sanjay Gandhi National Park'
+            );
+            $travelMapIndex = 0;
+            $pageHtml = preg_replace_callback(
+              '~<iframe\b[^>]*>.*?</iframe>~is',
+              function ($matches) use (&$travelMapIndex, $travelMapPlaces) {
+                if (!isset($travelMapPlaces[$travelMapIndex])) {
+                  return $matches[0];
+                }
+
+                $place = $travelMapPlaces[$travelMapIndex++] . ', Mumbai, India';
+                $embedUrl = 'https://maps.google.com/maps?q=' . rawurlencode($place) . '&output=embed';
+                $directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($place);
+                $iframe = preg_replace_callback(
+                  '~(\bsrc\s*=\s*)(["\'])(.*?)\2~i',
+                  function ($srcMatches) use ($embedUrl) {
+                    return $srcMatches[1] . $srcMatches[2] . htmlspecialchars($embedUrl, ENT_QUOTES, 'UTF-8') . $srcMatches[2];
+                  },
+                  $matches[0],
+                  1
+                );
+                $directionsLink = '<a href="' . htmlspecialchars($directionsUrl, ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:10px;padding:8px 12px;border-radius:4px;background:#3055a6;color:#fff;font-weight:600;text-decoration:none">Get directions</a>';
+
+                return $iframe . $directionsLink;
               },
               $pageHtml
             );

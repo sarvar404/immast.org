@@ -14,7 +14,11 @@ if (session_id() === '') {
 function career_form_redirect_error($message, $siteRoot)
 {
 	$_SESSION['career_form_error'] = $message;
-	header('Location: ' . $siteRoot . 'career.php', true, 303);
+	$jobId = isset($_POST['job_id']) && is_scalar($_POST['job_id']) && ctype_digit((string) $_POST['job_id'])
+		? (int) $_POST['job_id']
+		: 0;
+	$target = $jobId > 0 ? 'job-detail.php?job_id=' . $jobId : 'career.php';
+	header('Location: ' . $siteRoot . $target, true, 303);
 	exit;
 }
 
@@ -34,6 +38,9 @@ $name = isset($_POST['txt_name']) && is_string($_POST['txt_name']) ? trim($_POST
 $email = isset($_POST['txt_email']) && is_string($_POST['txt_email']) ? trim($_POST['txt_email']) : '';
 $phone = isset($_POST['txt_phone']) && is_string($_POST['txt_phone']) ? trim($_POST['txt_phone']) : '';
 $position = isset($_POST['txt_job']) && is_string($_POST['txt_job']) ? trim($_POST['txt_job']) : '';
+$jobId = isset($_POST['job_id']) && is_scalar($_POST['job_id']) && ctype_digit((string) $_POST['job_id'])
+	? (int) $_POST['job_id']
+	: 0;
 // The message is optional and intentionally has no validation rules.
 $message = isset($_POST['txt_message']) && is_string($_POST['txt_message']) ? $_POST['txt_message'] : '';
 $allowedPositions = array('Nurse', 'Doctor', 'Attendant', 'Orthopaedic');
@@ -50,7 +57,23 @@ if ($email === '' || strlen($email) > 255 || !filter_var($email, FILTER_VALIDATE
 if ($phone === '' || strlen($phone) > 20 || !preg_match('/\A\+?[0-9().\s-]+\z/', $phone) || strlen($phoneDigits) < 7 || strlen($phoneDigits) > 15) {
 	$errors[] = 'Enter a valid mobile number.';
 }
-if (!in_array($position, $allowedPositions, true)) {
+if ($jobId > 0) {
+	$jobStatement = mysqli_prepare($connection, "SELECT job_position FROM jobs WHERE job_id = ? AND job_status = 'A' LIMIT 1");
+	if ($jobStatement) {
+		mysqli_stmt_bind_param($jobStatement, 'i', $jobId);
+		if (mysqli_stmt_execute($jobStatement)) {
+			mysqli_stmt_bind_result($jobStatement, $activeJobPosition);
+			if (!mysqli_stmt_fetch($jobStatement) || !is_string($activeJobPosition) || !hash_equals($activeJobPosition, $position)) {
+				$errors[] = 'Select a valid job position.';
+			}
+		} else {
+			$errors[] = 'The selected job is unavailable. Please try again.';
+		}
+		mysqli_stmt_close($jobStatement);
+	} else {
+		$errors[] = 'The selected job is unavailable. Please try again.';
+	}
+} elseif (!in_array($position, $allowedPositions, true)) {
 	$errors[] = 'Select a valid position.';
 }
 

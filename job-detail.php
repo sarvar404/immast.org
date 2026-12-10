@@ -1,6 +1,17 @@
 <?php  
 
 include('include/config.php');
+require_once __DIR__ . '/include/recaptcha.php';
+if (session_id() === '') {
+  session_start();
+}
+$careerCaptchaSiteKey = immast_recaptcha_site_key();
+$careerFormError = isset($_SESSION['career_form_error']) ? $_SESSION['career_form_error'] : '';
+unset($_SESSION['career_form_error']);
+if (empty($_SESSION['career_form_csrf_token'])) {
+  $_SESSION['career_form_csrf_token'] = bin2hex(random_bytes(32));
+}
+$careerCsrfToken = $_SESSION['career_form_csrf_token'];
 require_once("class/tblOp.php");
 require_once("class/links.php");
 require_once("include/mscFunctions.php");
@@ -8,6 +19,25 @@ $objTestimonials = new tblOp('jobs');
 $nid = $_GET['job_id'];
 
 $news_det = $objTestimonials->getRow("job_id='$nid'");
+
+$jobPdfUrl = '';
+if (!empty($news_det['job_pdf'])) {
+  $jobPdfUrl = trim((string) $news_det['job_pdf']);
+  $jobPdfParts = parse_url($jobPdfUrl);
+  if (is_array($jobPdfParts) && !empty($jobPdfParts['path'])) {
+    $jobPdfHost = strtolower(isset($jobPdfParts['host']) ? $jobPdfParts['host'] : '');
+    $isLocalSiteHost = $jobPdfHost === '' || in_array($jobPdfHost, array('immast.org', 'www.immast.org'), true);
+    if ($isLocalSiteHost && preg_match('~\A/?uploaded_files/jobs/~i', $jobPdfParts['path'])) {
+      $jobPdfUrl = SITE_ROOT . ltrim($jobPdfParts['path'], '/');
+      if (isset($jobPdfParts['query'])) {
+        $jobPdfUrl .= '?' . $jobPdfParts['query'];
+      }
+      if (isset($jobPdfParts['fragment'])) {
+        $jobPdfUrl .= '#' . $jobPdfParts['fragment'];
+      }
+    }
+  }
+}
 
 $Count = $objTestimonials->count("job_id='$nid'");
 
@@ -74,7 +104,7 @@ if($Count == 0) {
                           <h5 class="mb-1">Job PDF</h5>
                         </div>
                         <p class="mb-1">
-                          <a href="<?= htmlspecialchars($news_det['job_pdf']); ?>" target="_blank" class="btn btn-outline-primary">
+                          <a href="<?= htmlspecialchars($jobPdfUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
                             View Job Description (PDF)
                           </a>
                         </p>
@@ -116,39 +146,43 @@ if($Count == 0) {
                     <div class="card contact-form-wrapper">
                       <div class="card-body">
                         <form enctype="multipart/form-data" action="<?php echo SITE_ROOT ?>careermail.php" class="contact-form" method="post">
+                          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($careerCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                          <input type="hidden" name="job_id" value="<?= (int) $news_det['job_id'] ?>">
                           <div class="form-header blue accent-1">
                             <h3 class="mb-2"><i class="fa fa-paper-plane"></i> Send us your updated CV</h3>
                           </div>
                           <div class="md-form">
                             <label for="form-name">Your name</label>
-                            <input type="text" id="form-name" name="txt_name" class="form-control" required>
+                            <input type="text" id="form-name" name="txt_name" maxlength="150" class="form-control" required>
                           </div>
                           <div class="md-form">
                             <label for="form-email">Your email</label>
-                            <input type="text" id="form-email" name="txt_email" class="form-control" required>
+                            <input type="email" id="form-email" name="txt_email" maxlength="255" class="form-control" required>
                           </div>
                           <div class="md-form">
-                            <label for="form-email">Your mobile</label>
-                            <input type="text" id="form-email" name="txt_phone" class="form-control">
+                            <label for="form-phone">Your mobile</label>
+                            <input type="tel" id="form-phone" name="txt_phone" maxlength="20" class="form-control" pattern="[+]?[0-9(). -]{7,20}" required>
                           </div>
                           <div class="md-form">
-  <label for="form-email">Selected Job</label>
-  <input type="text" class="form-control" value="<?= $news_det['job_position'] ?>" disabled>
-  <input type="hidden" name="txt_job" value="<?= $news_det['job_position'] ?>">
-</div>
-
+                            <label for="form-job">Selected Job</label>
+                            <input type="text" id="form-job" class="form-control" value="<?= htmlspecialchars($news_det['job_position'], ENT_QUOTES, 'UTF-8') ?>" disabled>
+                            <input type="hidden" name="txt_job" value="<?= htmlspecialchars($news_det['job_position'], ENT_QUOTES, 'UTF-8') ?>">
+                          </div>
                           <div class="md-form">
                             <label for="file">Upload CV</label>
-                            <input type="file" id="fie" name="txt_cv" class="form-control">
+                            <input type="file" id="file" name="txt_cv" class="form-control" accept=".pdf,application/pdf" required>
+                            <small class="form-text text-muted">PDF only, maximum size 1 MB.</small>
                           </div>
                           <div class="md-form">
                             <label for="form-text">Your message</label>
                             <textarea id="form-text" class="form-control md-textarea" name="txt_message" rows="3"></textarea>
                           </div>
                           <div class="col-12 learts-mb-30">
-                            <div class="g-recaptcha" data-sitekey="6LdvdSorAAAAAJ4_ALNIDF-EFgrv7DABglEOEqYB" data-callback="verifyCaptcha" data-expired-callback="recaptchaExpired"></div>
-                            <input type="hidden" name="captchaval" id="captchaval" value="" required>
+                            <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($careerCaptchaSiteKey, ENT_QUOTES, 'UTF-8') ?>"></div>
                           </div>
+                          <?php if ($careerFormError !== '') { ?>
+                            <div class="alert alert-danger" role="alert"><?= htmlspecialchars($careerFormError, ENT_QUOTES, 'UTF-8') ?></div>
+                          <?php } ?>
                           <div class="text-center">
                             <button class="btn btn-primary" style="width: 100%; background:#2F54A5; border-color: #2F54A5;">SEND APPLICATION</button>
                           </div>
@@ -164,12 +198,13 @@ if($Count == 0) {
     </div>
 
 <script>
-function verifyCaptcha(token) {
-  $('#captchaval').val(token);
-}
-function recaptchaExpired() {
-  $('#captchaval').val('');
-}
+  const careerCvInput = document.getElementById('file');
+  if (careerCvInput) {
+    careerCvInput.addEventListener('change', function () {
+      const file = careerCvInput.files && careerCvInput.files[0];
+      careerCvInput.setCustomValidity(file && file.size > 1024 * 1024 ? 'The CV PDF must be 1 MB or smaller.' : '');
+    });
+  }
 </script>
   
 <?php include('include/footer.php'); ?>

@@ -1,7 +1,6 @@
 <!-- footer -->
 <footer class="text-center text-lg-start text-muted" style="padding-top: 30px;">
-  
-  </section>
+
   <!-- Section: Social media -->
 
   <!-- Section: Links  -->
@@ -10,7 +9,7 @@
       <!-- Grid row -->
       <div class="row mt-3">
         <!-- Grid column -->
-        <div class="col-12 col-xxl-3 mx-auto mb-4">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
           <!-- Content -->
           <img src="<?= SITE_ROOT?>assets/images/logo.svg" alt="IMMAST" style="width: 250px">
           
@@ -57,7 +56,7 @@
   <!-- Grid column -->
 
         <!-- Grid column -->
-        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
           <!-- Links -->
           <h6 class="fw-bold mb-4 footer-title">
             Contact
@@ -72,7 +71,7 @@
         <!-- Grid column -->
 
         <!-- Grid column -->
-        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
           <!-- Links -->
           <h6 class="fw-bold mb-4 footer-title">
             Quick Links
@@ -111,7 +110,7 @@
         <!-- Grid column -->
 
         <!-- Grid column -->
-        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+        <div class="col-12 col-md-6 col-xl-3 mb-4">
           <!-- Links -->
           <h6 class="fw-bold mb-4 footer-title">
             Courses

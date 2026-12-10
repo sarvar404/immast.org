@@ -70,14 +70,7 @@ if (!$fetchArray) {
           <?php
 				 if($fetchArray){			
 					 foreach($fetchArray as $key => $val):
-						if($val['thumb_image'])
-						{
-							$img = SITE_ROOT."uploaded_files/successStory/thumb/".$val['thumb_image'];
-						}
-					else
-					{
-						$img = SITE_ROOT."images/testi.jpg";
-					}
+						$img = SITE_ROOT."uploaded_files/successStory/thumb/thumb_story_10.jpg";
 					$title = $val['case_title'];
 					$name = $val['patient_name'];
 					if($val['video_file_type']=='C')
